@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tasrif Coaching Home — Management Suite</title>
+<link id="fav" rel="icon" href="data:,">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  body{font-family:'Hind Siliguri','Segoe UI',system-ui,sans-serif;background:var(--bs-tertiary-bg)}
+  .sidebar{--bs-offcanvas-width:260px;--bs-offcanvas-bg:#1e1b4b;--bs-offcanvas-color:#fff;background:linear-gradient(180deg,#312e81,#1e1b4b);color:#fff;width:260px}
+  @media(min-width:992px){.sidebar{position:fixed;top:0;bottom:0;left:0;z-index:1030}.main{margin-left:260px}}
+  .brand{padding:20px 18px;border-bottom:1px solid rgba(255,255,255,.12)}
+  .brand img.blogo{width:46px;height:46px;border-radius:12px;background:#fff;flex-shrink:0;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+  .brand .logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#a5b4fc,#6366f1);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;flex-shrink:0}
+  .navx{padding:12px 10px;overflow-y:auto;flex:1}
+  .navx a{display:flex;align-items:center;gap:12px;padding:11px 14px;margin-bottom:3px;color:#c7d2fe;text-decoration:none;border-radius:10px;font-size:15px;cursor:pointer}
+  .navx a:hover{background:rgba(255,255,255,.09);color:#fff}
+  .navx a.active{background:#6366f1;color:#fff;font-weight:600;box-shadow:0 4px 14px rgba(99,102,241,.45)}
+  .navx a i{font-size:18px;width:22px;text-align:center}
+  .navx a .cnt{margin-left:auto}
+  .side-foot{padding:14px 18px;font-size:12px;color:#a5b4fc;border-top:1px solid rgba(255,255,255,.12)}
+  .main{padding:22px 24px 60px}
+  .stat{border-radius:16px!important;transition:transform .15s}
+  .stat:hover{transform:translateY(-2px)}
+  .ico{width:50px;height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+  .card{border-radius:16px}
+  .table thead th{font-size:12px;text-transform:uppercase;letter-spacing:.4px;white-space:nowrap}
+  .table td{vertical-align:middle}
+  .page-title{font-weight:700}
+  .att-btn{min-width:76px}
+  .receipt{max-width:360px;margin:0 auto;border:1px dashed #94a3b8;padding:20px;font-size:13px;background:#fff;color:#111}
+  .receipt h4{text-align:center;margin:0;font-weight:700}
+  .receipt .rmeta{text-align:center;font-size:11px;color:#64748b;border-bottom:2px solid #111;padding-bottom:8px;margin-bottom:10px}
+  .receipt table{width:100%}
+  .receipt td{padding:3px 0}
+  .receipt .total{border-top:2px solid #111;margin-top:8px;padding-top:8px;font-weight:700;font-size:15px;display:flex;justify-content:space-between}
+  .receipt .thanks{text-align:center;margin-top:14px;font-size:11px;color:#64748b}
+  #printArea{display:none}
+  #lock{position:fixed;inset:0;background:linear-gradient(135deg,#312e81,#1e1b4b);z-index:5000;display:none;align-items:center;justify-content:center}
+  .chartbox{position:relative;height:260px}
+  #printArea,#printArea *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .idc{width:323px;height:204px;border-radius:12px;overflow:hidden;background:#fff;color:#111;border:1px solid #cbd5e1;position:relative;font-size:11px;line-height:1.35;box-sizing:border-box;flex-shrink:0}
+  .idc-h{background:linear-gradient(90deg,#312e81,#6366f1);color:#fff;padding:6px 10px;display:flex;align-items:center;gap:8px;height:42px}
+  .idc-h .lg{width:28px;height:28px;border-radius:8px;background:#fff;color:#4338ca;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;flex-shrink:0}
+  .idc-h b{font-size:12.5px;line-height:1.1;display:block}
+  .idc-h small{font-size:8.5px;opacity:.85;letter-spacing:.8px}
+  .idc-b{display:flex;gap:10px;padding:8px 10px}
+  .idc-b table{font-size:10.5px}
+  .idc-b td{padding:0 6px 1px 0;vertical-align:top}
+  .idc-f{position:absolute;bottom:0;left:0;right:0;background:#eef2ff;color:#3730a3;font-size:9px;padding:3px 10px;display:flex;justify-content:space-between;font-weight:600}
+  .idc-back{padding:10px 12px;font-size:9.5px}
+  .lg{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;color:#fff;font-size:13px;vertical-align:middle;box-shadow:0 0 0 2px #fff}
+  .lg-wa{background:#25D366}
+  .lg-sms{background:#0d6efd;border-radius:7px}
+  .btn .lg{margin-right:2px}
+  @media print{
+    :root,[data-bs-theme]{color-scheme:light!important}
+    html,body{overflow:visible!important;height:auto!important;background:#fff!important;color:#111!important}
+    body.printing>*:not(#printArea){display:none!important}
+    body.printing #printArea{display:block!important}
+    #printArea{background:#fff;color:#111}
+    .receipt{border:none}
+    @page{size:A4;margin:10mm}
+  }
+</style>
+</head>
+<body>
+
+<!-- PIN LOCK -->
+<div id="lock">
+  <div class="card shadow-lg p-4 text-center" style="width:320px">
+    <img id="lockLogo" alt="logo" src="data:," style="width:84px;height:84px;border-radius:20px;background:#fff;margin:0 auto 10px;display:block;box-shadow:0 6px 18px rgba(79,70,229,.35)">
+    <h5 class="mb-3" id="lockName">Tasrif Coaching Home</h5>
+    <input type="password" id="lockPin" name="tch-lock-pin" autocomplete="off" class="form-control form-control-lg text-center mb-3" placeholder="Enter PIN" onkeydown="if(event.key==='Enter')tryUnlock()">
+    <button class="btn btn-primary w-100" onclick="tryUnlock()">Unlock</button>
+    <div class="text-danger small mt-2" id="lockErr"></div>
+    <a href="#" class="small d-block mt-3 text-decoration-none" onclick="forgotPin();return false">Forgot PIN?</a>
+    <div id="forgotBox" class="text-start mt-3 pt-3 border-top" style="display:none">
+      <div class="small text-muted mb-2" id="forgotHint"></div>
+      <input id="forgotInp" name="tch-forgot" autocomplete="off" class="form-control mb-2" onkeydown="if(event.key==='Enter')doForgot()">
+      <button class="btn btn-outline-danger btn-sm w-100" onclick="doForgot()">Remove PIN and open the app</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOP BAR (mobile) -->
+<nav class="navbar bg-body shadow-sm d-lg-none sticky-top">
+  <div class="container-fluid">
+    <button class="btn btn-outline-primary" data-bs-toggle="offcanvas" data-bs-target="#side"><i class="bi bi-list"></i></button>
+    <span class="fw-bold d-flex align-items-center gap-2"><img id="navLogo" alt="logo" src="data:," style="width:30px;height:30px;border-radius:8px;background:#fff"><span id="brandNameM">Tasrif Coaching Home</span></span>
+    <div><button class="btn btn-outline-secondary langbtn" onclick="toggleLang()">বাংলা</button> <button class="btn btn-outline-secondary" onclick="toggleDark()"><i class="bi bi-moon-stars"></i></button></div>
+  </div>
+</nav>
+
+<!-- SIDEBAR -->
+<div class="offcanvas-lg offcanvas-start sidebar d-flex flex-column" tabindex="-1" id="side">
+  <div class="brand d-flex align-items-center gap-3">
+    <img class="blogo" id="brandLogo" alt="logo" src="data:,">
+    <div><div class="fw-bold lh-sm" id="brandName">Tasrif Coaching Home</div><small class="text-white-50">Management Suite</small></div>
+  </div>
+  <div class="navx" id="nav"></div>
+  <div class="side-foot">
+    <div class="d-flex justify-content-between align-items-center">
+      <span><i class="bi bi-hdd"></i> Saved on this device</span>
+      <span><button class="btn btn-sm btn-outline-light py-0 langbtn" onclick="toggleLang()" title="Language / ভাষা">বাংলা</button> <button class="btn btn-sm btn-outline-light py-0" onclick="toggleDark()" title="Dark mode"><i class="bi bi-moon-stars"></i></button></span>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+    <h3 class="page-title mb-0" id="pageTitle">Dashboard</h3>
+    <div class="text-muted"><i class="bi bi-calendar3"></i> <span id="todayStr"></span></div>
+  </div>
+  <div id="content"></div>
+</div>
+
+<!-- MODAL -->
+<div class="modal fade" id="appModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-scrollable" id="mDialog"><div class="modal-content" id="mContent"></div></div>
+</div>
+
+<div class="modal fade" id="smsModal" tabindex="-1" style="z-index:1075"><div class="modal-dialog"><div class="modal-content" id="smsBody"></div></div></div>
+<div class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3" id="toasts" style="z-index:6000"></div>
+<div id="printArea"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js"></script>
+<script>
+/* =====================================================================
+   STORAGE  (auto-migrates data from the old v1 app)
+   ===================================================================== */
+const KEY='tasrif_coaching_v2', OLD='tasrif_coaching_v1';
+const DEF_REMIND='Assalamu Alaikum {guardian}, {student}-এর {month} পর্যন্ত বকেয়া ফি {due}। অনুগ্রহ করে দ্রুত পরিশোধ করুন। — {coaching}';
+const blank=()=>({v:2,
+  settings:{name:'Tasrif Coaching Home',address:'',phone:'',pin:'',dark:false,backupDays:7,lastBackup:'',remind:DEF_REMIND,lang:'en',idValid:'',logo:''},
+  batches:[],students:[],attendance:{},payments:[],expenses:[],exams:[],marks:{},counters:{pay:1,stu:1,vch:1}});
+let S=load();
+function load(){
+  for(const k of [KEY,OLD]){
+    try{const d=JSON.parse(localStorage.getItem(k));
+      if(d&&d.students){const b=blank();
+        const o=Object.assign(b,d);
+        o.settings=Object.assign(blank().settings,d.settings||{});
+        o.counters=Object.assign({pay:1,stu:1,vch:1},d.counters||{});
+        o.expenses=d.expenses||[];o.exams=d.exams||[];o.marks=d.marks||{};
+        o.expenses.slice().sort((a,b)=>(a.date||'').localeCompare(b.date||'')).forEach(e=>{if(!e.no)e.no=o.counters.vch++;});
+        if(o.counters.stu<=o.students.length)o.counters.stu=o.students.length+1;
+        return o;}}catch(e){}
+  }
+  return blank();
+}
+function save(){localStorage.setItem(KEY,JSON.stringify(S));}
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>Number(v)||0;
+const money=n=>'৳ '+num(n).toLocaleString('en-IN');
+function pad(n){return String(n).padStart(2,'0');}
+function todayISO(){const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+function thisMonth(){return todayISO().slice(0,7);}
+function monthLabel(m){const [y,mm]=m.split('-');return new Date(y,mm-1,1).toLocaleString(LANG==='bn'?'bn-BD':'en',{month:'long',year:'numeric'});}
+function shortLabel(m){const [y,mm]=m.split('-');return new Date(y,mm-1,1).toLocaleString(LANG==='bn'?'bn-BD':'en',{month:'short'})+" '"+y.slice(2);}
+function nextM(m){let [y,mm]=m.split('-').map(Number);mm++;if(mm>12){mm=1;y++;}return y+'-'+pad(mm);}
+function monthsRange(a,b){const out=[];if(a>b)return out;let m=a;while(m<=b){out.push(m);m=nextM(m);}return out;}
+function lastMonths(n){let m=thisMonth();const out=[];for(let i=0;i<n;i++){out.unshift(m);let [y,mm]=m.split('-').map(Number);mm--;if(mm<1){mm=12;y--;}m=y+'-'+pad(mm);}return out;}
+function daysSince(iso){if(!iso)return 9999;return Math.floor((Date.now()-new Date(iso).getTime())/864e5);}
+
+function toast(msg,type){
+  const id='t'+uid();
+  document.getElementById('toasts').insertAdjacentHTML('beforeend',
+   `<div id="${id}" class="toast align-items-center text-bg-${type||'dark'} border-0"><div class="d-flex"><div class="toast-body">${esc(msg)}</div><button class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button></div></div>`);
+  const el=document.getElementById(id);const t=new bootstrap.Toast(el,{delay:2400});t.show();el.addEventListener('hidden.bs.toast',()=>el.remove());
+}
+let modalInst,mHiding=false,mPending=false;
+function showModal(html,size){
+  document.getElementById('mDialog').className='modal-dialog modal-dialog-scrollable'+(size?' modal-'+size:'');
+  document.getElementById('mContent').innerHTML=html;
+  if(mHiding){mPending=true;return;}
+  modalInst.show();
+}
+function hideModal(){if(document.getElementById('appModal').classList.contains('show')){mHiding=true;modalInst.hide();}}
+const DOC_CSS=`*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;color:#111;background:#fff;font-family:'Hind Siliguri','Segoe UI',system-ui,sans-serif;font-size:13px}
+.text-end{text-align:right}
+.receipt{max-width:360px;margin:0 auto;border:1px dashed #94a3b8;padding:20px;font-size:13px;background:#fff;color:#111}
+.receipt h4{text-align:center;margin:0;font-weight:700}
+.receipt .rmeta{text-align:center;font-size:11px;color:#64748b;border-bottom:2px solid #111;padding-bottom:8px;margin-bottom:10px}
+.receipt table{width:100%}.receipt td{padding:3px 0}
+.receipt .total{border-top:2px solid #111;margin-top:8px;padding-top:8px;font-weight:700;font-size:15px;display:flex;justify-content:space-between}
+.receipt .thanks{text-align:center;margin-top:14px;font-size:11px;color:#64748b}
+.idc{width:323px;height:204px;border-radius:12px;overflow:hidden;background:#fff;color:#111;border:1px solid #cbd5e1;position:relative;font-size:11px;line-height:1.35;flex-shrink:0}
+.idc-h{background:linear-gradient(90deg,#312e81,#6366f1);color:#fff;padding:6px 10px;display:flex;align-items:center;gap:8px;height:42px}
+.idc-h .lg{width:28px;height:28px;border-radius:8px;background:#fff;color:#4338ca;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;flex-shrink:0}
+.idc-h b{font-size:12.5px;line-height:1.1;display:block}
+.idc-h small{font-size:8.5px;opacity:.85;letter-spacing:.8px}
+.idc-b{display:flex;gap:10px;padding:8px 10px}
+.idc-b table{font-size:10.5px}
+.idc-b td{padding:0 6px 1px 0;vertical-align:top}
+.idc-f{position:absolute;bottom:0;left:0;right:0;background:#eef2ff;color:#3730a3;font-size:9px;padding:3px 10px;display:flex;justify-content:space-between;font-weight:600}
+.idc-back{padding:10px 12px;font-size:9.5px}
+@page{size:A4;margin:10mm}`;
+
+/* Print: in-page (works in every normal browser). If the viewer blocks window.print()
+   (sandboxed preview / in-app WebView) no print event fires -> we fall back to a PDF download. */
+function printHTML(html,title){
+  const area=document.getElementById('printArea'),oldTitle=document.title;
+  let fired=false;
+  const clean=()=>{window.removeEventListener('afterprint',done);area.innerHTML='';document.body.classList.remove('printing');document.title=oldTitle;};
+  const done=()=>clean();
+  area.innerHTML=html;document.body.classList.add('printing');if(title)document.title=title;
+  window.addEventListener('beforeprint',()=>{fired=true;},{once:true});
+  window.addEventListener('afterprint',done,{once:true});
+  setTimeout(()=>{
+    try{window.print();}catch(e){}
+    setTimeout(()=>{
+      if(!fired){clean();toast('Printing is blocked in this viewer — downloading a PDF instead','warning');pdfHTML(html,title);}
+      else document.title=oldTitle;
+    },1500);
+  },200);
+}
+function wrapImgs(html){const out=[];const m=String(html).match(/<img[^>]+src="([^"]+)"/g)||[];new Set(m.map(x=>x.match(/src="([^"]+)"/)[1])).forEach(u=>out.push(new Promise(r=>{const i=new Image();i.onload=i.onerror=()=>r();i.src=u;})));return out;}
+function measureH(html){
+  const m=document.createElement('div');
+  m.style.cssText='position:absolute;left:0;top:0;width:194mm;visibility:hidden;pointer-events:none;z-index:-1';
+  m.innerHTML=html;document.body.appendChild(m);const h=m.scrollHeight;m.remove();return h;
+}
+/* PDF: hand html2pdf an HTML *string* (it builds its own on-screen container).
+   Passing an off-screen element made it clone the element WITH its off-screen position -> blank pages. */
+function pdfHTML(html,filename){
+  if(typeof html2pdf==='undefined'){toast('PDF tool could not load (internet needed). Use Print → Save as PDF instead.','danger');return;}
+  const css=DOC_CSS.replace(/body\{[^}]*\}/,'').replace(/@page\{[^}]*\}/,'');
+  const wrap=`<div style="font-family:'Hind Siliguri','Segoe UI',system-ui,sans-serif;color:#111;background:#fff;font-size:13px"><style>${css}</style>${html}</div>`;
+  const h=measureH(wrap),scale=Math.max(0.8,Math.min(2,14000/Math.max(h,1)));   /* keep canvas under browser size limits */
+  toast('Preparing PDF…','info');
+  const run=()=>html2pdf().set({margin:[8,8,8,8],filename:(filename||'document')+'.pdf',image:{type:'jpeg',quality:0.95},
+    html2canvas:{scale:scale,useCORS:true,backgroundColor:'#ffffff',scrollX:0,scrollY:0},
+    jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css','legacy']}})
+    .from(wrap,'string').save().catch(e=>{console.error(e);toast('PDF failed — use Print → Save as PDF','danger');});
+  const imgs=[...wrapImgs(html)];
+  Promise.all([document.fonts&&document.fonts.ready?document.fonts.ready:null,...imgs]).catch(()=>{}).then(run);
+}
+const outDoc=(html,name,mode)=>mode==='pdf'?pdfHTML(html,name):printHTML(html,name);
+function dl(name,content,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type:type||'text/plain'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500);}
+function csvOf(rows){return '\ufeff'+rows.map(r=>r.map(v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"').join(',')).join('\n');}
+
+
+/* ---------- Logo: bold "T" over an open book, with a golden spark ---------- */
+
+const LOGO_DEFAULT='data:image/png;base64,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';   /* PNG: prints and exports to PDF identically in every browser */
+const logoSrc=()=>S.settings.logo||LOGO_DEFAULT;
+const logoImg=(px,extra)=>`<img src="${logoSrc()}" alt="logo" width="${px}" height="${px}" style="width:${px}px;height:${px}px;object-fit:contain;display:block;margin:0 auto 4px;${extra||''}">`;
+
+/* Lettering for the coaching name: first word big, remaining words small & spaced (auto-adapts if the name is changed) */
+function brandName(big,light,left){
+  const w=String(S.settings.name||'').trim().split(/\s+/),a=w.shift()||'',rest=w.join(' ');
+  const L=!/[^\x00-\x7F]/.test(a+rest),c1=light?'#ffffff':'#1f1b66',c2=light?'#fbbf24':'#c47a06';
+  const t1=`font-weight:800;line-height:1.1;font-size:${big}px;color:${c1};letter-spacing:-.01em;`;
+  const t2=`font-weight:600;font-size:${Math.max(8,Math.round(big*.42))}px;color:${c2};margin-top:3px;${L?'letter-spacing:.34em;text-transform:uppercase;'+(left?'':'padding-left:.34em;'):''}`;
+  return `<div style="${t1}">${esc(a)}</div>${rest?`<div style="${t2}">${esc(rest)}</div>`:''}`;
+}
+function pickLogo(inp){
+  const f=inp.files[0];if(!f)return;const r=new FileReader();
+  r.onload=()=>{const img=new Image();img.onload=()=>{
+    const M=256,sc=Math.min(M/img.width,M/img.height,1),w=Math.round(img.width*sc),h=Math.round(img.height*sc);
+    const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);
+    S.settings.logo=c.toDataURL('image/png');save();buildNav();render();toast('Logo updated','success');};img.src=r.result;};
+  r.readAsDataURL(f);inp.value='';
+}
+function resetLogo(){S.settings.logo='';save();buildNav();render();toast('Default logo restored');}
+
+/* =====================================================================
+   CORE CALCULATIONS
+   ===================================================================== */
+const batchOf=id=>S.batches.find(b=>b.id===id);
+const student=id=>S.students.find(s=>s.id===id);
+const activeStudents=()=>S.students.filter(s=>s.active!==false);
+const batchStudents=bid=>S.students.filter(s=>s.batchId===bid&&s.active!==false);
+const jm=s=>(s.joinDate||todayISO()).slice(0,7);
+const lastBill=s=>(s.active===false&&s.endMonth)?s.endMonth:thisMonth();
+const feeOf=s=>Math.max(0,num(s.monthlyFee)-num(s.discount));
+const billFor=(s,m)=>feeOf(s)+(m===jm(s)?num(s.admissionFee):0);
+const paidIn=(sid,m)=>S.payments.filter(p=>p.studentId===sid&&p.month===m).reduce((a,p)=>a+num(p.amount),0);
+const allPaid=sid=>S.payments.filter(p=>p.studentId===sid).reduce((a,p)=>a+num(p.amount),0);
+function billedTo(s,m){const end=m<lastBill(s)?m:lastBill(s);return monthsRange(jm(s),end).reduce((a,x)=>a+billFor(s,x),0);}
+function paidTo(s,m){return S.payments.filter(p=>p.studentId===s.id&&p.month<=m).reduce((a,p)=>a+num(p.amount),0);}
+const balanceAt=(s,m)=>billedTo(s,m)-paidTo(s,m);
+const totalDue=s=>Math.max(0,billedTo(s,thisMonth())-allPaid(s.id));
+const monthIncome=m=>S.payments.filter(p=>(p.date||'').slice(0,7)===m).reduce((a,p)=>a+num(p.amount),0);
+const monthExpense=m=>S.expenses.filter(e=>(e.date||'').slice(0,7)===m).reduce((a,e)=>a+num(e.amount),0);
+
+function attStats(s,m){
+  let tot=0,pres=0;
+  for(const d in S.attendance){if(d.slice(0,7)!==m)continue;const r=(S.attendance[d]||{})[s.batchId];if(r&&r[s.id]){tot++;if(r[s.id]!=='A')pres++;}}
+  return {tot,pres,pct:tot?Math.round(pres*100/tot):null};
+}
+function absentStreak(s){
+  const ds=Object.keys(S.attendance).filter(d=>((S.attendance[d]||{})[s.batchId]||{})[s.id]).sort().reverse();
+  let n=0;for(const d of ds){if(S.attendance[d][s.batchId][s.id]==='A')n++;else break;}return n;
+}
+function todayAtt(){
+  const recs=S.attendance[todayISO()]||{};let marked=0,present=0;
+  for(const b in recs)for(const id in recs[b]){marked++;if(recs[b][id]!=='A')present++;}
+  return {marked,present};
+}
+
+/* =====================================================================
+   AUTOMATION HELPERS — reminders, WhatsApp/SMS links
+   ===================================================================== */
+function normPhone(p){
+  let d=String(p||'').replace(/\D/g,'');if(!d)return '';
+  if(d.startsWith('880'))return d;
+  if(d.startsWith('0'))return '88'+d;
+  if(d.length===10)return '880'+d;
+  return d;
+}
+function fill(tpl,map){return tpl.replace(/\{(\w+)\}/g,(_,k)=>map[k]!=null?map[k]:'{'+k+'}');}
+function dueMsg(s){
+  return fill(S.settings.remind||DEF_REMIND,{guardian:s.guardian||'অভিভাবক',student:s.name,month:monthLabel(thisMonth()),due:money(totalDue(s)),coaching:S.settings.name});
+}
+const waLink=(phone,text)=>'https://wa.me/'+normPhone(phone)+'?text='+encodeURIComponent(text);
+
+/* =====================================================================
+   NAVIGATION
+   ===================================================================== */
+const TABS=[
+ ['dashboard','bi-speedometer2','Dashboard'],
+ ['students','bi-people-fill','Students'],
+ ['batches','bi-collection-fill','Batches'],
+ ['attendance','bi-calendar-check-fill','Attendance'],
+ ['exams','bi-journal-text','Exams & Results'],
+ ['fees','bi-cash-coin','Fees & Dues'],
+ ['payments','bi-receipt','Payments & Receipts'],
+ ['reminders','bi-bell-fill','Reminders (Auto)'],
+ ['expenses','bi-wallet2','Expenses'],
+ ['reports','bi-bar-chart-line-fill','Reports'],
+ ['docs','bi-person-vcard','ID Cards & Forms'],
+ ['data','bi-gear-fill','Settings & Backup'],
+];
+let tab='dashboard',charts=[];
+function buildNav(){
+  const dueCnt=activeStudents().filter(s=>totalDue(s)>0).length;
+  document.getElementById('nav').innerHTML=TABS.map(t=>
+   `<a class="${t[0]===tab?'active':''}" onclick="go('${t[0]}')"><i class="bi ${t[1]}"></i><span>${t[2]}</span>${t[0]==='reminders'&&dueCnt?`<span class="badge rounded-pill text-bg-danger cnt">${dueCnt}</span>`:''}</a>`).join('');
+  document.getElementById('brandName').innerHTML=brandName(16,true,true);
+  document.getElementById('brandNameM').textContent=S.settings.name;
+  document.title=S.settings.name+' — Management Suite';
+  ['brandLogo','lockLogo','navLogo'].forEach(i=>{const e=document.getElementById(i);if(e)e.src=logoSrc();});
+  const fv=document.getElementById('fav');if(fv)fv.href=logoSrc();
+}
+function go(t){
+  tab=t;buildNav();document.getElementById('pageTitle').textContent=TABS.find(x=>x[0]===t)[2];render();window.scrollTo(0,0);
+  if(window.innerWidth<992){const el=document.getElementById('side');const o=bootstrap.Offcanvas.getInstance(el);if(o)o.hide();}
+}
+function render(){
+  charts.forEach(c=>c.destroy());charts=[];
+  ({dashboard:rDash,students:rStudents,batches:rBatches,attendance:rAttendance,exams:rExams,docs:rDocs,fees:rFees,payments:rPayments,reminders:rReminders,expenses:rExpenses,reports:rReports,data:rData}[tab])();
+  buildNav();
+}
+const C=()=>document.getElementById('content');
+function stat(i,c,l,v,s){return `<div class="col-6 col-xl-3"><div class="card stat border-0 shadow-sm h-100"><div class="card-body d-flex align-items-center gap-3"><div class="ico bg-${c}-subtle text-${c}"><i class="bi ${i}"></i></div><div class="min-w-0"><div class="text-muted small">${l}</div><div class="fs-4 fw-bold lh-sm">${v}</div><div class="small text-muted">${s||''}</div></div></div></div></div>`;}
+function empty(icon,msg){return `<div class="text-center text-muted py-5"><div class="display-4 mb-2">${icon}</div>${msg}</div>`;}
+
+/* =====================================================================
+   DASHBOARD
+   ===================================================================== */
+function rDash(){
+  const m=thisMonth(),act=activeStudents();
+  const inc=monthIncome(m),exp=monthExpense(m);
+  let billed=0,paidM=0;act.forEach(s=>{billed+=billFor(s,m);paidM+=Math.min(paidIn(s.id,m),billFor(s,m));});
+  const outstanding=act.reduce((a,s)=>a+totalDue(s),0);
+  const ta=todayAtt();
+  const dues=act.filter(s=>totalDue(s)>0).sort((a,b)=>totalDue(b)-totalDue(a)).slice(0,8);
+  const alerts=[];
+  act.forEach(s=>{const st=attStats(s,m),sk=absentStreak(s);
+    if(sk>=3)alerts.push({s,txt:`Absent ${sk} classes in a row`,cls:'danger'});
+    else if(st.tot>=4&&st.pct<75)alerts.push({s,txt:`Attendance ${st.pct}% this month`,cls:'warning'});});
+  const needBackup=S.students.length&&daysSince(S.settings.lastBackup)>=num(S.settings.backupDays||7);
+  const rt=S.attendance[todayISO()]||{};
+  C().innerHTML=`
+  ${needBackup?`<div class="alert alert-warning d-flex align-items-center justify-content-between flex-wrap gap-2"><div><i class="bi bi-shield-exclamation"></i> <b>Backup reminder:</b> ${S.settings.lastBackup?'last backup was '+daysSince(S.settings.lastBackup)+' days ago':'you have never taken a backup'}. Your data lives only in this browser.</div><button class="btn btn-warning btn-sm" onclick="exportJSON()"><i class="bi bi-download"></i> Backup now</button></div>`:''}
+  ${!S.batches.length?`<div class="alert alert-info"><i class="bi bi-rocket-takeoff"></i> Welcome! Start by creating a <a href="#" onclick="go('batches');return false">batch</a>, then add students. Or load sample data from <a href="#" onclick="go('data');return false">Settings</a> to explore.</div>`:''}
+  <div class="row g-3 mb-3">
+    ${stat('bi-people-fill','primary','Active students',act.length,S.batches.length+' batch(es)')}
+    ${stat('bi-cash-stack','success','Collected — '+shortLabel(m),money(inc),'billed this month '+money(billed))}
+    ${stat('bi-exclamation-octagon-fill','danger','Total outstanding dues',money(outstanding),dues.length+' student(s) with dues')}
+    ${stat('bi-calendar-check','warning','Attendance today',ta.marked?ta.present+' / '+ta.marked:'—',ta.marked?'present / marked':'not marked yet')}
+    ${stat('bi-wallet2','secondary','Expenses — '+shortLabel(m),money(exp),'')}
+    ${stat('bi-graph-up-arrow',inc-exp>=0?'success':'danger','Net profit',money(inc-exp),'income − expenses')}
+    ${stat('bi-percent','info','Fee collection rate',billed?Math.round(paidM*100/billed)+'%':'—','this month')}
+    ${stat('bi-person-plus-fill','primary','New this month',act.filter(s=>jm(s)===m).length,'admissions')}
+  </div>
+  <div class="row g-3 mb-3">
+    <div class="col-lg-8"><div class="card border-0 shadow-sm h-100"><div class="card-body"><h6 class="fw-bold mb-3"><i class="bi bi-bar-chart-fill text-primary"></i> Income vs Expense (last 6 months)</h6><div class="chartbox"><canvas id="ch1"></canvas></div></div></div></div>
+    <div class="col-lg-4"><div class="card border-0 shadow-sm h-100"><div class="card-body"><h6 class="fw-bold mb-3"><i class="bi bi-pie-chart-fill text-success"></i> This month's fees</h6><div class="chartbox"><canvas id="ch2"></canvas></div></div></div></div>
+  </div>
+  <div class="row g-3 mb-3">
+    <div class="col-lg-7"><div class="card border-0 shadow-sm h-100"><div class="card-body">
+      <div class="d-flex justify-content-between align-items-center mb-2"><h6 class="fw-bold mb-0"><i class="bi bi-pin-angle-fill text-danger"></i> Top unpaid students</h6><button class="btn btn-sm btn-outline-primary" onclick="go('reminders')">Send reminders</button></div>
+      ${dues.length?`<div class="table-responsive"><table class="table table-hover table-sm mb-0"><thead><tr><th>Student</th><th>Batch</th><th>Total due</th><th></th></tr></thead><tbody>
+      ${dues.map(s=>`<tr><td><b>${esc(s.name)}</b><div class="small text-muted">${esc(s.phone||'')}</div></td><td>${esc((batchOf(s.batchId)||{}).name||'—')}</td><td><span class="badge text-bg-danger">${money(totalDue(s))}</span></td>
+      <td class="text-end text-nowrap"><button class="btn btn-sm btn-success" onclick="collectModal('${s.id}','${m}')"><i class="bi bi-cash"></i></button> ${msgBtns(s.phone,dueMsg(s),'btn-sm',false)}</td></tr>`).join('')}
+      </tbody></table></div>`:empty('🎉','No dues — everyone is settled.')}
+    </div></div></div>
+    <div class="col-lg-5"><div class="card border-0 shadow-sm h-100"><div class="card-body">
+      <h6 class="fw-bold mb-2"><i class="bi bi-bell-fill text-warning"></i> Smart alerts</h6>
+      ${alerts.length?alerts.slice(0,7).map(a=>`<div class="d-flex justify-content-between align-items-center border-bottom py-2"><div><b>${esc(a.s.name)}</b><div class="small text-${a.cls}">${a.txt}</div></div>${a.s.phone?`<a class="btn btn-sm btn-outline-success" target="_blank" href="${waLink(a.s.phone,fill('Assalamu Alaikum {g}, {s} এর উপস্থিতি নিয়ে আপনার সাথে কথা বলতে চাই। — {c}',{g:a.s.guardian||'অভিভাবক',s:a.s.name,c:S.settings.name}))}">${WA}</a>`:''}</div>`).join(''):`<div class="text-muted small py-3">No attendance concerns right now 👍</div>`}
+      <h6 class="fw-bold mt-4 mb-2"><i class="bi bi-clock-history text-primary"></i> Today's classes</h6>
+      ${S.batches.length?S.batches.map(b=>{const done=rt[b.id]&&Object.keys(rt[b.id]).length;return `<div class="d-flex justify-content-between align-items-center py-1"><div>${esc(b.name)}<div class="small text-muted">${esc(b.time||'')}</div></div>${done?'<span class="badge text-bg-success">Marked</span>':`<button class="btn btn-sm btn-outline-primary" onclick="window._attBatch='${b.id}';window._attDate=null;go('attendance')">Take attendance</button>`}</div>`;}).join(''):'<div class="text-muted small">No batches yet.</div>'}
+    </div></div></div>
+  </div>
+  <div class="card border-0 shadow-sm"><div class="card-body"><h6 class="fw-bold mb-3"><i class="bi bi-lightning-charge-fill text-warning"></i> Quick actions</h6>
+    <div class="d-flex flex-wrap gap-2">
+      <button class="btn btn-primary" onclick="studentModal()"><i class="bi bi-person-plus"></i> Add student</button>
+      <button class="btn btn-outline-primary" onclick="go('attendance')"><i class="bi bi-calendar-check"></i> Attendance</button>
+      <button class="btn btn-outline-success" onclick="go('fees')"><i class="bi bi-cash-coin"></i> Collect fees</button>
+      <button class="btn btn-outline-danger" onclick="expenseModal()"><i class="bi bi-wallet2"></i> Add expense</button>
+      <button class="btn btn-outline-secondary" onclick="exportJSON()"><i class="bi bi-download"></i> Backup</button>
+    </div></div></div>`;
+  drawCharts(billed,paidM);
+}
+function drawCharts(billed,paidM){
+  if(typeof Chart==='undefined')return;
+  const ms=lastMonths(6);
+  const a=document.getElementById('ch1'),b=document.getElementById('ch2');
+  if(a)charts.push(new Chart(a,{type:'bar',data:{labels:ms.map(shortLabel),datasets:[{label:tr('Income'),data:ms.map(monthIncome),backgroundColor:'#10b981',borderRadius:6},{label:tr('Expense'),data:ms.map(monthExpense),backgroundColor:'#f87171',borderRadius:6}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom'}}}}));
+  if(b)charts.push(new Chart(b,{type:'doughnut',data:{labels:[tr('Paid'),tr('Unpaid')],datasets:[{data:[paidM,Math.max(0,billed-paidM)],backgroundColor:['#10b981','#f87171'],borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,cutout:'65%',plugins:{legend:{position:'bottom'}}}}));
+}
+
+/* =====================================================================
+   STUDENTS
+   ===================================================================== */
+function rStudents(){
+  C().innerHTML=`
+  <div class="card border-0 shadow-sm"><div class="card-body">
+   <div class="row g-2 mb-3">
+    <div class="col-md-4"><div class="input-group"><span class="input-group-text"><i class="bi bi-search"></i></span><input class="form-control" placeholder="Search name / roll / phone…" value="${esc(window._sq||'')}" oninput="window._sq=this.value;stuTable()"></div></div>
+    <div class="col-6 col-md-2"><select class="form-select" onchange="window._sb=this.value;stuTable()"><option value="">All batches</option>${S.batches.map(b=>`<option value="${b.id}" ${window._sb===b.id?'selected':''}>${esc(b.name)}</option>`).join('')}</select></div>
+    <div class="col-6 col-md-2"><select class="form-select" onchange="window._ss=this.value;stuTable()">${[['','All status'],['active','Active'],['inactive','Inactive'],['due','Has dues']].map(o=>`<option value="${o[0]}" ${window._ss===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></div>
+    <div class="col-md-4 text-md-end"><button class="btn btn-primary" onclick="studentModal()"><i class="bi bi-person-plus"></i> Add student</button></div>
+   </div>
+   <div id="tbl"></div>
+  </div></div>`;
+  stuTable();
+}
+function stuTable(){
+  const q=(window._sq||'').toLowerCase(),fb=window._sb||'',fs=window._ss||'';
+  let list=S.students.filter(s=>(s.name+' '+(s.roll||'')+' '+(s.phone||'')+' '+(s.guardian||'')).toLowerCase().includes(q));
+  if(fb)list=list.filter(s=>s.batchId===fb);
+  if(fs==='active')list=list.filter(s=>s.active!==false);
+  if(fs==='inactive')list=list.filter(s=>s.active===false);
+  if(fs==='due')list=list.filter(s=>totalDue(s)>0);
+  list.sort((a,b)=>(a.name||'').localeCompare(b.name||''));
+  document.getElementById('tbl').innerHTML=list.length?`<div class="table-responsive"><table class="table table-hover align-middle mb-0">
+   <thead><tr><th>#</th><th>Student</th><th>Roll</th><th>Batch</th><th>Fee</th><th>Phone</th><th>Due</th><th>Status</th><th class="text-end">Actions</th></tr></thead><tbody>
+   ${list.map((s,i)=>{const d=totalDue(s);return `<tr><td>${i+1}</td>
+    <td><a href="#" class="fw-semibold text-decoration-none" onclick="profileModal('${s.id}');return false">${esc(s.name)}</a><div class="small text-muted">Guardian: ${esc(s.guardian||'—')}</div></td>
+    <td>${esc(s.roll||'—')}</td><td>${esc((batchOf(s.batchId)||{}).name||'—')}</td>
+    <td>${money(feeOf(s))}${num(s.discount)?`<div class="small text-success">−${money(s.discount)} disc.</div>`:''}</td>
+    <td>${esc(s.phone||'—')}</td>
+    <td>${d>0?`<span class="badge text-bg-danger">${money(d)}</span>`:'<span class="badge text-bg-success">Clear</span>'}</td>
+    <td>${s.active!==false?'<span class="badge text-bg-success-subtle text-success-emphasis">Active</span>':'<span class="badge text-bg-secondary">Inactive</span>'}</td>
+    <td class="text-end text-nowrap"><button class="btn btn-sm btn-outline-success" title="Collect" onclick="collectModal('${s.id}','${thisMonth()}')"><i class="bi bi-cash"></i></button>
+     <button class="btn btn-sm btn-outline-primary" title="Edit" onclick="studentModal('${s.id}')"><i class="bi bi-pencil"></i></button>
+     <button class="btn btn-sm btn-outline-danger" title="Delete" onclick="delStudent('${s.id}')"><i class="bi bi-trash"></i></button></td></tr>`;}).join('')}
+   </tbody></table></div><div class="text-muted small mt-2">${list.length} student(s)</div>`:empty('👨‍🎓','No students found.');
+}
+function studentModal(id){
+  const b0=S.batches[0]||{};window._photo=undefined;
+  const s=id?student(id):{name:'',roll:'',phone:'',guardian:'',batchId:b0.id||'',monthlyFee:b0.monthlyFee||0,discount:0,admissionFee:0,joinDate:todayISO(),active:true,note:''};
+  showModal(`
+   <div class="modal-header"><h5 class="modal-title">${id?'✏️ Edit Student':'➕ Add Student'}</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+   <div class="modal-body"><div class="row g-3">
+    <div class="col-12"><label class="form-label">Full name *</label><input id="f_name" class="form-control" value="${esc(s.name)}"></div>
+    <div class="col-6"><label class="form-label">Roll / ID <span class="text-muted small">(auto if blank)</span></label><input id="f_roll" class="form-control" value="${esc(s.roll||'')}"></div>
+    <div class="col-6"><label class="form-label">Phone (WhatsApp)</label><input id="f_phone" class="form-control" placeholder="01XXXXXXXXX" value="${esc(s.phone||'')}"></div>
+    <div class="col-6"><label class="form-label">Guardian name</label><input id="f_guardian" class="form-control" value="${esc(s.guardian||'')}"></div>
+    <div class="col-6"><label class="form-label">Joining date</label><input type="date" id="f_join" class="form-control" value="${esc(s.joinDate||todayISO())}"></div>
+    <div class="col-12"><label class="form-label">Batch</label><select id="f_batch" class="form-select" onchange="autoFee()">${S.batches.map(b=>`<option value="${b.id}" ${b.id===s.batchId?'selected':''}>${esc(b.name)} — ${money(b.monthlyFee)}</option>`).join('')||'<option value="">— create a batch first —</option>'}</select></div>
+    <div class="col-4"><label class="form-label">Monthly fee ৳</label><input type="number" id="f_fee" class="form-control" value="${num(s.monthlyFee)}"></div>
+    <div class="col-4"><label class="form-label">Discount ৳</label><input type="number" id="f_disc" class="form-control" value="${num(s.discount)}"></div>
+    <div class="col-4"><label class="form-label">Admission fee ৳</label><input type="number" id="f_adm" class="form-control" value="${num(s.admissionFee)}"></div>
+    <div class="col-6"><label class="form-label">Date of birth</label><input type="date" id="f_dob" class="form-control" value="${esc(s.dob||'')}"></div>
+    <div class="col-3"><label class="form-label">Gender</label><select id="f_gender" class="form-select"><option value="">—</option><option value="Male" ${s.gender==='Male'?'selected':''}>Male</option><option value="Female" ${s.gender==='Female'?'selected':''}>Female</option></select></div>
+    <div class="col-3"><label class="form-label">Blood group</label><input id="f_blood" class="form-control" placeholder="O+" value="${esc(s.blood||'')}"></div>
+    <div class="col-12"><label class="form-label">Address</label><input id="f_addr" class="form-control" value="${esc(s.address||'')}"></div>
+    <div class="col-12"><label class="form-label">Photo (for ID card)</label><div class="d-flex align-items-center gap-3"><div id="f_photoPrev">${s.photo?`<img src="${s.photo}" style="width:60px;height:76px;object-fit:cover;border-radius:6px">`:''}</div><input type="file" accept="image/*" class="form-control" onchange="pickPhoto(this)"><button type="button" class="btn btn-sm btn-outline-danger" onclick="window._photo='';document.getElementById('f_photoPrev').innerHTML=''">Remove</button></div></div>
+    <div class="col-12"><label class="form-label">Note</label><input id="f_note" class="form-control" value="${esc(s.note||'')}"></div>
+    <div class="col-12"><div class="form-check form-switch"><input class="form-check-input" type="checkbox" id="f_active" ${s.active!==false?'checked':''}><label class="form-check-label">Active student</label></div></div>
+   </div></div>
+   <div class="modal-footer"><button class="btn btn-light" data-bs-dismiss="modal">Cancel</button><button class="btn btn-primary" onclick="saveStudent('${id||''}')"><i class="bi bi-check2"></i> Save</button></div>`);
+}
+function autoFee(){const b=batchOf(document.getElementById('f_batch').value);if(b)document.getElementById('f_fee').value=num(b.monthlyFee);}
+function saveStudent(id){
+  const name=document.getElementById('f_name').value.trim();
+  if(!name){toast('Name is required','danger');return;}
+  const v=i=>document.getElementById(i).value.trim();
+  const data={name,roll:v('f_roll'),phone:v('f_phone'),guardian:v('f_guardian'),joinDate:v('f_join')||todayISO(),batchId:v('f_batch'),
+    monthlyFee:num(v('f_fee')),discount:num(v('f_disc')),admissionFee:num(v('f_adm')),note:v('f_note'),dob:v('f_dob'),gender:v('f_gender'),blood:v('f_blood'),address:v('f_addr'),photo:(window._photo!==undefined?window._photo:(id?(student(id).photo||''):'')),active:document.getElementById('f_active').checked};
+  if(!data.roll){data.roll='TCH-'+String(S.counters.stu++).padStart(3,'0');}
+  if(id){const s=student(id);Object.assign(s,data);if(!data.active&&!s.endMonth)s.endMonth=thisMonth();if(data.active)delete s.endMonth;}
+  else{const s=Object.assign({id:uid()},data);if(!data.active)s.endMonth=thisMonth();S.students.push(s);}
+  save();hideModal();render();toast('Student saved','success');
+}
+function delStudent(id){
+  const s=student(id);
+  if(!confirm('Delete "'+s.name+'"? Payment history will also be removed. (Tip: mark as Inactive instead to keep records.)'))return;
+  S.students=S.students.filter(x=>x.id!==id);S.payments=S.payments.filter(p=>p.studentId!==id);
+  save();render();toast('Student deleted');
+}
+function profileModal(id){
+  const s=student(id),m=thisMonth(),st=attStats(s,m);
+  const ms=monthsRange(jm(s),lastBill(s)).reverse();
+  showModal(`
+   <div class="modal-header"><h5 class="modal-title">👨‍🎓 ${esc(s.name)}</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+   <div class="modal-body">
+    <div class="row g-2 mb-3">
+      <div class="col-6"><div class="small text-muted">Roll</div><b>${esc(s.roll||'—')}</b></div>
+      <div class="col-6"><div class="small text-muted">Batch</div><b>${esc((batchOf(s.batchId)||{}).name||'—')}</b></div>
+      <div class="col-6"><div class="small text-muted">Guardian</div><b>${esc(s.guardian||'—')}</b></div>
+      <div class="col-6"><div class="small text-muted">Phone</div><b>${esc(s.phone||'—')}</b></div>
+      <div class="col-6"><div class="small text-muted">Joined</div><b>${esc(s.joinDate||'—')}</b></div>
+      <div class="col-6"><div class="small text-muted">Attendance (${shortLabel(m)})</div><b>${st.pct==null?'—':st.pct+'% ('+st.pres+'/'+st.tot+')'}</b></div>
+    </div>
+    <div class="alert ${totalDue(s)>0?'alert-danger':'alert-success'} py-2 d-flex justify-content-between align-items-center mb-3"><span>Total due</span><b class="fs-5">${money(totalDue(s))}</b></div>
+    <h6>Fee history</h6>
+    <div class="table-responsive"><table class="table table-sm"><thead><tr><th>Month</th><th>Bill</th><th>Paid</th><th>Status</th></tr></thead><tbody>
+    ${ms.map(x=>{const b=billFor(s,x),p=paidIn(s.id,x);return `<tr><td>${monthLabel(x)}</td><td>${money(b)}</td><td>${money(p)}</td><td>${p>=b?'<span class="badge text-bg-success">Paid</span>':p>0?'<span class="badge text-bg-warning">Partial</span>':'<span class="badge text-bg-danger">Unpaid</span>'}</td></tr>`;}).join('')}
+    </tbody></table></div>
+    ${examHistoryHTML(s)}
+    ${s.note?`<div class="small text-muted mt-2">Note: ${esc(s.note)}</div>`:''}
+   </div>
+   <div class="modal-footer">
+     ${msgBtns(s.phone,dueMsg(s),'')}
+     <button class="btn btn-outline-primary" onclick="showId('${s.id}')"><i class="bi bi-person-vcard"></i> ID card</button>
+     <button class="btn btn-outline-secondary" onclick="showAdmission('${s.id}')"><i class="bi bi-file-earmark-person"></i> Admission form</button>
+     <button class="btn btn-success" onclick="collectModal('${s.id}','${m}')"><i class="bi bi-cash"></i> Collect</button>
+   </div>`);
+}
+
+/* =====================================================================
+   BATCHES
+   ===================================================================== */
+function rBatches(){
+  C().innerHTML=`<div class="d-flex justify-content-end mb-3"><button class="btn btn-primary" onclick="batchModal()"><i class="bi bi-plus-lg"></i> Add batch</button></div>
+  ${S.batches.length?`<div class="row g-3">${S.batches.map(b=>{const st=batchStudents(b.id);const rev=st.reduce((a,s)=>a+feeOf(s),0);
+   return `<div class="col-md-6 col-xl-4"><div class="card border-0 shadow-sm h-100"><div class="card-body">
+    <div class="d-flex justify-content-between"><h5 class="fw-bold">${esc(b.name)}</h5><span class="badge text-bg-primary align-self-start">${st.length} students</span></div>
+    <div class="text-muted mb-2">${esc(b.subject||'—')}</div>
+    <div class="small"><i class="bi bi-clock"></i> ${esc(b.time||'—')}</div>
+    <div class="small"><i class="bi bi-calendar-week"></i> ${esc(b.days||'—')}</div>
+    <div class="small mb-3"><i class="bi bi-cash"></i> Default fee ${money(b.monthlyFee)} · Expected monthly ${money(rev)}</div>
+    <button class="btn btn-sm btn-outline-primary" onclick="batchModal('${b.id}')"><i class="bi bi-pencil"></i> Edit</button>
+    <button class="btn btn-sm btn-outline-danger" onclick="delBatch('${b.id}')"><i class="bi bi-trash"></i></button>
+   </div></div></div>`;}).join('')}</div>`:`<div class="card border-0 shadow-sm"><div class="card-body">${empty('🏫','No batches yet. Add one to start.')}</div></div>`}`;
+}
+function batchModal(id){
+  const b=id?batchOf(id):{name:'',subject:'',time:'',days:'',monthlyFee:0};
+  showModal(`<div class="modal-header"><h5 class="modal-title">${id?'Edit':'Add'} Batch</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+  <div class="modal-body"><div class="row g-3">
+   <div class="col-12"><label class="form-label">Batch name *</label><input id="b_name" class="form-control" value="${esc(b.name)}" placeholder="e.g. Class 9 — Morning"></div>
+   <div class="col-6"><label class="form-label">Class / Subject</label><input id="b_subject" class="form-control" value="${esc(b.subject||'')}"></div>
+   <div class="col-6"><label class="form-label">Time</label><input id="b_time" class="form-control" value="${esc(b.time||'')}" placeholder="7:00–8:30 AM"></div>
+   <div class="col-6"><label class="form-label">Class days</label><input id="b_days" class="form-control" value="${esc(b.days||'')}" placeholder="Sat–Wed"></div>
+   <div class="col-6"><label class="form-label">Default monthly fee ৳</label><input type="number" id="b_fee" class="form-control" value="${num(b.monthlyFee)}"></div>
+  </div></div>
+  <div class="modal-footer"><button class="btn btn-light" data-bs-dismiss="modal">Cancel</button><button class="btn btn-primary" onclick="saveBatch('${id||''}')">Save</button></div>`);
+}
+function saveBatch(id){
+  const v=i=>document.getElementById(i).value.trim();
+  if(!v('b_name')){toast('Batch name is required','danger');return;}
+  const data={name:v('b_name'),subject:v('b_subject'),time:v('b_time'),days:v('b_days'),monthlyFee:num(v('b_fee'))};
+  if(id)Object.assign(batchOf(id),data);else S.batches.push(Object.assign({id:uid()},data));
+  save();hideModal();render();toast('Batch saved','success');
+}
+function delBatch(id){
+  if(S.students.some(s=>s.batchId===id)){toast('Move or delete its students first','warning');return;}
+  if(!confirm('Delete this batch?'))return;
+  S.batches=S.batches.filter(b=>b.id!==id);save();render();toast('Batch deleted');
+}
+
+/* =====================================================================
+   ATTENDANCE  (auto-saves on every tap)
+   ===================================================================== */
+function attCtx(){return {d:window._attDate||todayISO(),b:window._attBatch||(S.batches[0]||{}).id||''};}
+function rAttendance(){
+  const {d,b}=attCtx();window._attBatch=b;
+  const rec=(S.attendance[d]||{})[b]||{};
+  const studs=batchStudents(b);
+  const cnt=v=>Object.values(rec).filter(x=>x===v).length;
+  C().innerHTML=`<div class="card border-0 shadow-sm"><div class="card-body">
+   <div class="row g-2 mb-3 align-items-center">
+    <div class="col-6 col-md-3"><input type="date" class="form-control" value="${d}" onchange="window._attDate=this.value;rAttendance()"></div>
+    <div class="col-6 col-md-3"><select class="form-select" onchange="window._attBatch=this.value;rAttendance()">${S.batches.map(x=>`<option value="${x.id}" ${x.id===b?'selected':''}>${esc(x.name)}</option>`).join('')}</select></div>
+    ${studs.length?`<div class="col-md-6 text-md-end"><div class="btn-group">
+      <button class="btn btn-success" onclick="markAll('P')"><i class="bi bi-check2-all"></i> All present</button>
+      <button class="btn btn-outline-secondary" onclick="markAll('')">Clear</button>
+      <button class="btn btn-outline-success" onclick="notifyAbsent()">${WA} Notify absentees</button></div></div>`:''}
+   </div>
+   ${!S.batches.length?empty('🏫','Create a batch first.'):!studs.length?empty('👨‍🎓','No active students in this batch.'):`
+    <div class="mb-3"><span class="badge text-bg-success me-1">Present ${cnt('P')}</span><span class="badge text-bg-danger me-1">Absent ${cnt('A')}</span><span class="badge text-bg-warning me-1">Late ${cnt('L')}</span><span class="badge text-bg-secondary">Unmarked ${studs.length-Object.keys(rec).filter(k=>rec[k]).length}</span> <span class="text-muted small ms-2"><i class="bi bi-cloud-check"></i> auto-saved</span></div>
+    ${studs.map(s=>{const v=rec[s.id]||'',st=attStats(s,d.slice(0,7));return `<div class="d-flex flex-wrap justify-content-between align-items-center border rounded-3 p-2 mb-2">
+      <div><b>${esc(s.name)}</b> <span class="text-muted small">${esc(s.roll||'')}</span>${st.pct!=null?` <span class="badge ${st.pct<75?'text-bg-danger':'text-bg-light border'} ms-1">${st.pct}% this month</span>`:''}</div>
+      <div class="btn-group">
+        <button class="btn att-btn ${v==='P'?'btn-success':'btn-outline-success'}" onclick="setAtt('${s.id}','P')">Present</button>
+        <button class="btn att-btn ${v==='L'?'btn-warning':'btn-outline-warning'}" onclick="setAtt('${s.id}','L')">Late</button>
+        <button class="btn att-btn ${v==='A'?'btn-danger':'btn-outline-danger'}" onclick="setAtt('${s.id}','A')">Absent</button>
+      </div></div>`;}).join('')}`}
+  </div></div>`;
+}
+function setAtt(id,v){const {d,b}=attCtx();S.attendance[d]=S.attendance[d]||{};S.attendance[d][b]=S.attendance[d][b]||{};
+  if(S.attendance[d][b][id]===v)delete S.attendance[d][b][id];else S.attendance[d][b][id]=v;save();rAttendance();}
+function markAll(v){const {d,b}=attCtx();S.attendance[d]=S.attendance[d]||{};S.attendance[d][b]={};if(v)batchStudents(b).forEach(s=>S.attendance[d][b][s.id]=v);save();rAttendance();}
+function notifyAbsent(){
+  const {d,b}=attCtx();const rec=(S.attendance[d]||{})[b]||{};
+  const abs=batchStudents(b).filter(s=>rec[s.id]==='A');
+  if(!abs.length){toast('No absent students marked','info');return;}
+  showModal(`<div class="modal-header"><h5 class="modal-title">📲 Notify absent students' guardians</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+   <div class="modal-body">${abs.map(s=>{const t=fill('Assalamu Alaikum {g}, {s} আজ ({d}) ক্লাসে অনুপস্থিত ছিল। — {c}',{g:s.guardian||'অভিভাবক',s:s.name,d:d,c:S.settings.name});
+   return `<div class="d-flex justify-content-between align-items-center border-bottom py-2"><div><b>${esc(s.name)}</b><div class="small text-muted">${esc(s.phone||'no phone')}</div></div>${msgBtns(s.phone,t)}</div>`;}).join('')}</div>
+   <div class="modal-footer"><button class="btn btn-light" data-bs-dismiss="modal">Close</button></div>`);
+}
+
+/* =====================================================================
+   FEES & DUES
+   ===================================================================== */
+function rFees(){
+  const m=window._feeMonth||thisMonth();
+  C().innerHTML=`<div class="card border-0 shadow-sm"><div class="card-body">
+   <div class="row g-2 mb-3 align-items-center">
+    <div class="col-6 col-md-3"><input type="month" class="form-control" value="${m}" onchange="window._feeMonth=this.value;rFees()"></div>
+    <div class="col-6 col-md-3"><select class="form-select" onchange="window._feeBatch=this.value;feeTable()"><option value="">All batches</option>${S.batches.map(b=>`<option value="${b.id}" ${window._feeBatch===b.id?'selected':''}>${esc(b.name)}</option>`).join('')}</select></div>
+    <div class="col-6 col-md-3"><select class="form-select" onchange="window._feeSt=this.value;feeTable()">${[['','All status'],['paid','Paid'],['partial','Partial'],['unpaid','Unpaid']].map(o=>`<option value="${o[0]}" ${window._feeSt===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></div>
+    <div class="col-6 col-md-3"><input class="form-control" placeholder="Search…" value="${esc(window._feeQ||'')}" oninput="window._feeQ=this.value;feeTable()"></div>
+   </div><div id="feeSum" class="mb-3"></div><div id="tbl"></div></div></div>`;
+  feeTable();
+}
+function feeTable(){
+  const m=window._feeMonth||thisMonth(),fb=window._feeBatch||'',fs=window._feeSt||'',q=(window._feeQ||'').toLowerCase();
+  let rows=activeStudents().filter(s=>jm(s)<=m&&m<=lastBill(s)).map(s=>{const bill=billFor(s,m),paid=paidIn(s.id,m);return {s,bill,paid,bal:balanceAt(s,m),stt:paid>=bill?'paid':paid>0?'partial':'unpaid'};});
+  if(fb)rows=rows.filter(r=>r.s.batchId===fb);if(fs)rows=rows.filter(r=>r.stt===fs);if(q)rows=rows.filter(r=>r.s.name.toLowerCase().includes(q));
+  rows.sort((a,b)=>b.bal-a.bal);
+  const tb=rows.reduce((a,r)=>a+r.bill,0),tp=rows.reduce((a,r)=>a+r.paid,0);
+  document.getElementById('feeSum').innerHTML=`<span class="badge text-bg-primary me-1 fs-6">Billed ${money(tb)}</span><span class="badge text-bg-success me-1 fs-6">Paid ${money(tp)}</span><span class="badge text-bg-danger fs-6">Pending ${money(Math.max(0,tb-tp))}</span>`;
+  document.getElementById('tbl').innerHTML=rows.length?`<div class="table-responsive"><table class="table table-hover align-middle mb-0"><thead><tr><th>Student</th><th>Batch</th><th>Bill</th><th>Paid</th><th>Balance (cumulative)</th><th>Status</th><th></th></tr></thead><tbody>
+   ${rows.map(r=>`<tr><td><b>${esc(r.s.name)}</b></td><td>${esc((batchOf(r.s.batchId)||{}).name||'—')}</td><td>${money(r.bill)}</td><td>${money(r.paid)}</td>
+   <td>${r.bal>0?`<span class="badge text-bg-danger">${money(r.bal)}</span>`:r.bal<0?`<span class="badge text-bg-info">Advance ${money(-r.bal)}</span>`:'—'}</td>
+   <td>${r.stt==='paid'?'<span class="badge text-bg-success">Paid</span>':r.stt==='partial'?'<span class="badge text-bg-warning">Partial</span>':'<span class="badge text-bg-danger">Unpaid</span>'}</td>
+   <td class="text-end"><button class="btn btn-sm ${r.bal>0?'btn-success':'btn-outline-secondary'}" onclick="collectModal('${r.s.id}','${m}')">${r.bal>0?'<i class="bi bi-cash"></i> Collect '+money(r.bal):'Add payment'}</button></td></tr>`).join('')}
+   </tbody></table></div>`:empty('💰','No records for this filter.');
+}
+
+/* =====================================================================
+   PAYMENTS & RECEIPTS  (smart allocation: oldest dues first)
+   ===================================================================== */
+function collectModal(sid,month){
+  const s=student(sid),bal=Math.max(0,balanceAt(s,month));
+  showModal(`<div class="modal-header"><h5 class="modal-title">💵 Collect payment</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+  <div class="modal-body">
+   <div class="alert alert-light border"><b>${esc(s.name)}</b> · ${monthLabel(month)}<br><span class="small text-muted">Payable up to this month: <b class="text-danger">${money(bal)}</b> — payment is auto-adjusted to the oldest unpaid months first.</span></div>
+   <div class="row g-3">
+    <div class="col-6"><label class="form-label">Amount ৳</label><input type="number" id="p_amt" class="form-control form-control-lg" value="${bal||feeOf(s)}"></div>
+    <div class="col-6"><label class="form-label">Method</label><select id="p_method" class="form-select form-select-lg"><option value="Cash">Cash</option><option value="bKash">bKash</option><option value="Nagad">Nagad</option><option value="Rocket">Rocket</option><option value="Bank">Bank</option></select></div>
+    <div class="col-6"><label class="form-label">Date</label><input type="date" id="p_date" class="form-control" value="${todayISO()}"></div>
+    <div class="col-6"><label class="form-label">Note</label><input id="p_note" class="form-control" placeholder="optional"></div>
+   </div></div>
+  <div class="modal-footer"><button class="btn btn-light" data-bs-dismiss="modal">Cancel</button><button class="btn btn-success" onclick="savePayment('${sid}','${month}')"><i class="bi bi-receipt"></i> Save & show receipt</button></div>`);
+}
+function savePayment(sid,month){
+  const amt=num(document.getElementById('p_amt').value);
+  if(amt<=0){toast('Enter a valid amount','danger');return;}
+  const s=student(sid),no=S.counters.pay++;
+  const base={studentId:sid,no,method:document.getElementById('p_method').value,date:document.getElementById('p_date').value||todayISO(),note:document.getElementById('p_note').value.trim()};
+  let rem=amt;
+  for(const mm of monthsRange(jm(s),month)){
+    if(rem<=0)break;const d=billFor(s,mm)-paidIn(sid,mm);
+    if(d>0){const a=Math.min(d,rem);S.payments.push(Object.assign({id:uid(),month:mm,amount:a},base));rem-=a;}
+  }
+  if(rem>0)S.payments.push(Object.assign({id:uid(),month:month,amount:rem},base));
+  save();hideModal();render();showReceipt(no);
+}
+function receiptHTML(no){
+  const ps=S.payments.filter(p=>p.no===no);if(!ps.length)return '';
+  const p=ps[0],s=student(p.studentId)||{},total=ps.reduce((a,x)=>a+num(x.amount),0);
+  return `<div class="receipt">
+   ${logoImg(46)}<div style="text-align:center">${brandName(17)}</div>
+   <div class="rmeta">${esc(S.settings.address||'')}${S.settings.address&&S.settings.phone?' · ':''}${esc(S.settings.phone||'')}<br><b>MONEY RECEIPT</b></div>
+   <table>
+    <tr><td>Receipt No.</td><td class="text-end"><b>#${no}</b></td></tr>
+    <tr><td>Date</td><td class="text-end">${esc(p.date)}</td></tr>
+    <tr><td>Student</td><td class="text-end"><b>${esc(s.name||'—')}</b></td></tr>
+    <tr><td>Roll</td><td class="text-end">${esc(s.roll||'—')}</td></tr>
+    <tr><td>Batch</td><td class="text-end">${esc((batchOf(s.batchId)||{}).name||'—')}</td></tr>
+    <tr><td>Method</td><td class="text-end">${esc(p.method||'')}</td></tr>
+    <tr><td colspan="2" style="padding-top:8px"><b>Fee months</b></td></tr>
+    ${ps.map(x=>`<tr><td>• ${monthLabel(x.month)}</td><td class="text-end">${money(x.amount)}</td></tr>`).join('')}
+   </table>
+   <div class="total"><span>Amount Received</span><span>${money(total)}</span></div>
+   <table style="margin-top:6px"><tr><td>Total remaining due</td><td class="text-end">${money(s.id?totalDue(s):0)}</td></tr></table>
+   ${p.note?`<div style="margin-top:6px">Note: ${esc(p.note)}</div>`:''}
+   <div style="margin-top:28px;display:flex;justify-content:space-between;font-size:11px"><span>__________<br>Received by</span><span>__________<br>Guardian</span></div>
+   <div class="thanks">— Thank you · ধন্যবাদ —</div></div>`;
+}
+function showReceipt(no){
+  const ps=S.payments.filter(p=>p.no===no);if(!ps.length)return;
+  const s=student(ps[0].studentId)||{},total=ps.reduce((a,x)=>a+num(x.amount),0);
+  const rtxt=s.phone?(`${S.settings.name} — রিসিভ #${no}: ${s.name}-এর ${money(total)} গ্রহণ করা হয়েছে (${ps.map(x=>shortLabel(x.month)).join(', ')})। অবশিষ্ট বকেয়া: ${money(totalDue(s))}। ধন্যবাদ।`):'';
+  showModal(`<div class="modal-header"><h5 class="modal-title">🧾 Receipt #${no}</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+   <div class="modal-body bg-light">${receiptHTML(no)}</div>
+   <div class="modal-footer flex-wrap">${s.phone?msgBtns(s.phone,rtxt,''):''}<button class="btn btn-primary" onclick="printHTML(receiptHTML(${no}),'Receipt-${no}')"><i class="bi bi-printer"></i> Print</button><button class="btn btn-danger" onclick="pdfHTML(receiptHTML(${no}),'Receipt-${no}')"><i class="bi bi-file-earmark-pdf"></i> PDF</button></div>`);
+}
+function rPayments(){
+  C().innerHTML=`<div class="card border-0 shadow-sm"><div class="card-body">
+   <div class="row g-2 mb-3"><div class="col-md-4"><input class="form-control" placeholder="Search student / receipt no…" value="${esc(window._pq||'')}" oninput="window._pq=this.value;payTable()"></div>
+   <div class="col-md-3"><input type="month" class="form-control" value="${window._pm||''}" onchange="window._pm=this.value;payTable()"></div>
+   <div class="col-md-5 text-md-end"><span id="payTot" class="badge text-bg-success fs-6"></span></div></div><div id="tbl"></div></div></div>`;
+  payTable();
+}
+function payTable(){
+  const q=(window._pq||'').toLowerCase(),pm=window._pm||'';
+  let list=S.payments.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')||b.no-a.no);
+  if(q)list=list.filter(p=>((student(p.studentId)||{}).name||'').toLowerCase().includes(q)||('#'+p.no).includes(q)||String(p.no)===q);
+  if(pm)list=list.filter(p=>(p.date||'').slice(0,7)===pm);
+  document.getElementById('payTot').textContent='Total: '+money(list.reduce((a,p)=>a+num(p.amount),0));
+  document.getElementById('tbl').innerHTML=list.length?`<div class="table-responsive"><table class="table table-hover align-middle mb-0"><thead><tr><th>Receipt</th><th>Date</th><th>Student</th><th>For month</th><th>Amount</th><th>Method</th><th></th></tr></thead><tbody>
+   ${list.map(p=>`<tr><td>#${p.no}</td><td>${esc(p.date)}</td><td><b>${esc((student(p.studentId)||{}).name||'—')}</b></td><td>${monthLabel(p.month)}</td><td>${money(p.amount)}</td><td>${esc(p.method||'')}</td>
+   <td class="text-end text-nowrap"><button class="btn btn-sm btn-outline-primary" onclick="showReceipt(${p.no})"><i class="bi bi-printer"></i></button> <button class="btn btn-sm btn-outline-danger" onclick="delPayment('${p.id}')"><i class="bi bi-trash"></i></button></td></tr>`).join('')}
+   </tbody></table></div>`:empty('🧾','No payments found.');
+}
+function delPayment(id){if(!confirm('Delete this payment entry?'))return;S.payments=S.payments.filter(p=>p.id!==id);save();render();toast('Payment deleted');}
+
+/* =====================================================================
+   REMINDERS  — automatic due list + WhatsApp / SMS
+   ===================================================================== */
+function rReminders(){
+  C().innerHTML=`
+  <div class="row g-3">
+   <div class="col-lg-4"><div class="card border-0 shadow-sm"><div class="card-body">
+     <h6 class="fw-bold"><i class="bi bi-chat-text-fill text-success"></i> Message template</h6>
+     <textarea id="tpl" class="form-control" rows="6">${esc(S.settings.remind||DEF_REMIND)}</textarea>
+     <div class="small text-muted mt-2">Placeholders: <code>{guardian}</code> <code>{student}</code> <code>{month}</code> <code>{due}</code> <code>{coaching}</code></div>
+     <div class="d-flex gap-2 mt-3 flex-wrap"><button class="btn btn-primary btn-sm" onclick="saveTpl()">Save template</button><button class="btn btn-outline-secondary btn-sm" onclick="document.getElementById('tpl').value=DEF_REMIND">Reset</button></div>
+     <hr><div class="d-grid gap-2">
+      <button class="btn btn-outline-primary" onclick="printDueList()"><i class="bi bi-printer"></i> Print due list</button>
+      <button class="btn btn-outline-danger" onclick="printDueList('pdf')"><i class="bi bi-file-earmark-pdf"></i> Due list PDF</button>
+      <button class="btn btn-outline-secondary" onclick="copyAllMsgs()"><i class="bi bi-clipboard"></i> Copy all messages</button>
+      <button class="btn btn-outline-success" onclick="exportDueCSV()"><i class="bi bi-filetype-csv"></i> Export due list (CSV)</button></div>
+   </div></div></div>
+   <div class="col-lg-8"><div class="card border-0 shadow-sm"><div class="card-body">
+     <div class="row g-2 mb-3"><div class="col-md-5"><select class="form-select" onchange="window._rb=this.value;remTable()"><option value="">All batches</option>${S.batches.map(b=>`<option value="${b.id}" ${window._rb===b.id?'selected':''}>${esc(b.name)}</option>`).join('')}</select></div>
+     <div class="col-md-7 text-md-end"><span id="remSum" class="badge text-bg-danger fs-6"></span></div></div>
+     <div id="tbl"></div>
+   </div></div></div></div>`;
+  remTable();
+}
+function dueList(){let l=activeStudents().filter(s=>totalDue(s)>0);if(window._rb)l=l.filter(s=>s.batchId===window._rb);return l.sort((a,b)=>totalDue(b)-totalDue(a));}
+function remTable(){
+  const l=dueList();
+  document.getElementById('remSum').textContent=l.length+' students · '+money(l.reduce((a,s)=>a+totalDue(s),0));
+  document.getElementById('tbl').innerHTML=l.length?`<div class="table-responsive"><table class="table table-hover align-middle mb-0"><thead><tr><th>Student</th><th>Due</th><th>Last reminded</th><th class="text-end">Send</th></tr></thead><tbody>
+  ${l.map(s=>{const t=dueMsg(s);return `<tr><td><b>${esc(s.name)}</b><div class="small text-muted">${esc(s.guardian||'')} · ${esc(s.phone||'no phone')}</div></td>
+   <td><span class="badge text-bg-danger">${money(totalDue(s))}</span></td>
+   <td class="small">${s.lastReminded?esc(s.lastReminded):'<span class="text-muted">never</span>'}</td>
+   <td class="text-end text-nowrap">${s.phone?`${msgBtns(s.phone,t,'btn-sm',false,`markReminded('${s.id}')`)}`:'<span class="badge text-bg-secondary">No phone</span>'}
+   <button class="btn btn-sm btn-outline-secondary" onclick="collectModal('${s.id}','${thisMonth()}')"><i class="bi bi-cash"></i></button></td></tr>`;}).join('')}
+  </tbody></table></div>`:empty('🎉','No dues to remind. Great!');
+}
+function saveTpl(){S.settings.remind=document.getElementById('tpl').value||DEF_REMIND;save();remTable();toast('Template saved','success');}
+function markReminded(id){const s=student(id);if(s){s.lastReminded=todayISO();save();setTimeout(()=>{if(tab==='reminders')remTable();},500);}}
+function copyAllMsgs(){const txt=dueList().map(s=>s.name+' ('+(s.phone||'-')+'):\n'+dueMsg(s)).join('\n\n');
+  (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast('Copied '+dueList().length+' messages','success')).catch(()=>{dl('reminders.txt',txt);});}
+function exportDueCSV(){dl('due-list-'+todayISO()+'.csv',csvOf([['Name','Roll','Batch','Guardian','Phone','Total Due'],...dueList().map(s=>[s.name,s.roll,(batchOf(s.batchId)||{}).name||'',s.guardian,s.phone,totalDue(s)])]),'text/csv');}
+function printDueList(mode){
+  const l=dueList();
+  outDoc(`<div style="padding:20px;font-family:sans-serif">${logoImg(50)}<div style="text-align:center">${brandName(20)}</div><div style="text-align:center;margin-bottom:12px">Due list — ${todayISO()}</div>
+  <table style="width:100%;border-collapse:collapse;font-size:13px" border="1" cellpadding="6"><tr><th>#</th><th>Student</th><th>Batch</th><th>Phone</th><th>Due</th></tr>
+  ${l.map((s,i)=>`<tr><td>${i+1}</td><td>${esc(s.name)}</td><td>${esc((batchOf(s.batchId)||{}).name||'')}</td><td>${esc(s.phone||'')}</td><td align="right">${money(totalDue(s))}</td></tr>`).join('')}
+  <tr><td colspan="4" align="right"><b>Total</b></td><td align="right"><b>${money(l.reduce((a,s)=>a+totalDue(s),0))}</b></td></tr></table></div>`,'Due-list-'+todayISO(),mode);
+}
+
+/* =====================================================================
+   EXPENSES
+   ===================================================================== */
+const EXP_CATS=['Teacher salary','Rent','Electricity','Internet','Stationery','Marketing','Maintenance','Other'];
+function rExpenses(){
+  ensureVch();
+  const m=window._em||thisMonth();
+  C().innerHTML=`<div class="card border-0 shadow-sm"><div class="card-body">
+   <div class="row g-2 mb-3 align-items-center"><div class="col-6 col-md-3"><input type="month" class="form-control" value="${m}" onchange="window._em=this.value;rExpenses()"></div>
+   <div class="col-6 col-md-5"><span class="badge text-bg-danger fs-6">Total: ${money(monthExpense(m))}</span></div>
+   <div class="col-md-4 text-md-end"><button class="btn btn-outline-secondary" onclick="printVouchers('${m}')"><i class="bi bi-printer"></i> Print vouchers</button> <button class="btn btn-outline-danger" onclick="printVouchers('${m}','pdf')"><i class="bi bi-file-earmark-pdf"></i> PDF</button> <button class="btn btn-danger" onclick="expenseModal()"><i class="bi bi-plus-lg"></i> Add expense</button></div></div>
+   ${(()=>{const l=S.expenses.filter(e=>(e.date||'').slice(0,7)===m).sort((a,b)=>b.date.localeCompare(a.date));
+    return l.length?`<div class="table-responsive"><table class="table table-hover align-middle mb-0"><thead><tr><th>Voucher</th><th>Date</th><th>Title</th><th>Category</th><th>Amount</th><th></th></tr></thead><tbody>${l.map(e=>`<tr><td><b>${vchNo(e)}</b></td><td>${esc(e.date)}</td><td>${esc(e.title)}${e.payee?`<div class="small text-muted">${esc(e.payee)}</div>`:''}</td><td><span class="badge text-bg-secondary">${esc(e.category)}</span></td><td>${money(e.amount)}</td><td class="text-end text-nowrap"><button class="btn btn-sm btn-outline-primary" onclick="showVoucher('${e.id}')"><i class="bi bi-receipt-cutoff"></i> Voucher</button> <button class="btn btn-sm btn-outline-danger" onclick="delExpense('${e.id}')"><i class="bi bi-trash"></i></button></td></tr>`).join('')}</tbody></table></div>`:empty('💸','No expenses in this month.');})()}
+  </div></div>`;
+}
+function expenseModal(){
+  showModal(`<div class="modal-header"><h5 class="modal-title">💸 Add expense</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+  <div class="modal-body"><div class="row g-3">
+   <div class="col-12"><label class="form-label">Title *</label><input id="e_title" class="form-control" placeholder="e.g. Teacher salary — Rahim sir"></div>
+   <div class="col-6"><label class="form-label">Category</label><select id="e_cat" class="form-select">${EXP_CATS.map(c=>`<option value="${c}">${c}</option>`).join('')}</select></div>
+   <div class="col-6"><label class="form-label">Amount ৳ *</label><input type="number" id="e_amt" class="form-control"></div>
+   <div class="col-6"><label class="form-label">Date</label><input type="date" id="e_date" class="form-control" value="${todayISO()}"></div>
+   <div class="col-6"><label class="form-label">Payment method</label><select id="e_method" class="form-select"><option value="Cash">Cash</option><option value="bKash">bKash</option><option value="Nagad">Nagad</option><option value="Bank">Bank</option></select></div>
+   <div class="col-12"><label class="form-label">Paid to</label><input id="e_payee" class="form-control" placeholder="Name of person / shop"></div>
+   <div class="col-12"><label class="form-label">Description / note</label><input id="e_note" class="form-control"></div>
+  </div></div><div class="modal-footer"><button class="btn btn-light" data-bs-dismiss="modal">Cancel</button><button class="btn btn-danger" onclick="saveExpense()">Save & show voucher</button></div>`);
+}
+function saveExpense(){
+  const t=document.getElementById('e_title').value.trim(),a=num(document.getElementById('e_amt').value);
+  if(!t||a<=0){toast('Title and amount required','danger');return;}
+  const ne={id:uid(),no:S.counters.vch++,title:t,amount:a,category:document.getElementById('e_cat').value,date:document.getElementById('e_date').value||todayISO(),method:document.getElementById('e_method').value,payee:document.getElementById('e_payee').value.trim(),note:document.getElementById('e_note').value.trim()};
+  S.expenses.push(ne);window._newVch=ne.id;
+  save();hideModal();render();toast('Expense added','success');showVoucher(window._newVch);
+}
+function delExpense(id){if(!confirm('Delete this expense?'))return;S.expenses=S.expenses.filter(e=>e.id!==id);save();render();}
+
+/* =====================================================================
+   REPORTS
+   ===================================================================== */
+function rReports(){
+  const m=window._rm||thisMonth();
+  const inc=monthIncome(m),exp=monthExpense(m);
+  const methods={};S.payments.filter(p=>(p.date||'').slice(0,7)===m).forEach(p=>methods[p.method||'Other']=(methods[p.method||'Other']||0)+num(p.amount));
+  const cats={};S.expenses.filter(e=>(e.date||'').slice(0,7)===m).forEach(e=>cats[e.category]=(cats[e.category]||0)+num(e.amount));
+  const batchRows=S.batches.map(b=>{const st=S.students.filter(s=>s.batchId===b.id&&s.active!==false&&jm(s)<=m&&m<=lastBill(s));
+    const bill=st.reduce((a,s)=>a+billFor(s,m),0),paid=st.reduce((a,s)=>a+paidIn(s.id,m),0);
+    const ats=st.map(s=>attStats(s,m)).filter(x=>x.tot);const avg=ats.length?Math.round(ats.reduce((a,x)=>a+x.pct,0)/ats.length):null;
+    return {b,n:st.length,bill,paid,avg};});
+  C().innerHTML=`<div class="d-flex flex-wrap gap-2 align-items-center mb-3"><input type="month" class="form-control w-auto" value="${m}" onchange="window._rm=this.value;rReports()"><button class="btn btn-outline-primary" onclick="printHTML(document.getElementById('rep').innerHTML,'Report')"><i class="bi bi-printer"></i> Print report</button><button class="btn btn-outline-danger" onclick="pdfHTML(document.getElementById('rep').innerHTML,'Report-'+(window._rm||thisMonth()))"><i class="bi bi-file-earmark-pdf"></i> PDF</button></div>
+  <div id="rep"><div style="text-align:center;margin-bottom:14px">${logoImg(52)}${brandName(20)}<div class="text-muted small mt-1">Report — ${monthLabel(m)}</div></div>
+  <div class="row g-3 mb-3">
+    ${stat('bi-cash-stack','success','Income',money(inc),shortLabel(m))}
+    ${stat('bi-wallet2','danger','Expenses',money(exp),shortLabel(m))}
+    ${stat('bi-graph-up-arrow',inc-exp>=0?'success':'danger','Net '+(inc-exp>=0?'profit':'loss'),money(inc-exp),'')}
+    ${stat('bi-people','primary','Students billed',batchRows.reduce((a,r)=>a+r.n,0),'')}
+  </div>
+  <div class="card border-0 shadow-sm mb-3"><div class="card-body"><h6 class="fw-bold">Batch-wise summary — ${monthLabel(m)}</h6>
+   <div class="table-responsive"><table class="table table-sm align-middle"><thead><tr><th>Batch</th><th>Students</th><th>Billed</th><th>Collected (fee month)</th><th>Pending</th><th>Avg attendance</th></tr></thead><tbody>
+   ${batchRows.map(r=>`<tr><td><b>${esc(r.b.name)}</b></td><td>${r.n}</td><td>${money(r.bill)}</td><td>${money(r.paid)}</td><td>${money(Math.max(0,r.bill-r.paid))}</td><td>${r.avg==null?'—':r.avg+'%'}</td></tr>`).join('')||'<tr><td colspan="6" class="text-muted">No batches</td></tr>'}
+   </tbody></table></div></div></div>
+  <div class="row g-3"><div class="col-md-6"><div class="card border-0 shadow-sm h-100"><div class="card-body"><h6 class="fw-bold">Income by method</h6>${Object.keys(methods).length?Object.entries(methods).map(([k,v])=>`<div class="d-flex justify-content-between border-bottom py-1"><span>${esc(k)}</span><b>${money(v)}</b></div>`).join(''):'<div class="text-muted">No income.</div>'}</div></div></div>
+  <div class="col-md-6"><div class="card border-0 shadow-sm h-100"><div class="card-body"><h6 class="fw-bold">Expenses by category</h6>${Object.keys(cats).length?Object.entries(cats).map(([k,v])=>`<div class="d-flex justify-content-between border-bottom py-1"><span>${esc(k)}</span><b>${money(v)}</b></div>`).join(''):'<div class="text-muted">No expenses.</div>'}</div></div></div></div>
+  </div>
+  <div class="card border-0 shadow-sm mt-3"><div class="card-body"><h6 class="fw-bold">Student attendance — ${monthLabel(m)}</h6>
+   <div class="table-responsive"><table class="table table-sm"><thead><tr><th>Student</th><th>Batch</th><th>Present</th><th>Classes</th><th>%</th></tr></thead><tbody>
+   ${activeStudents().map(s=>({s,a:attStats(s,m)})).filter(x=>x.a.tot).sort((a,b)=>a.a.pct-b.a.pct).map(x=>`<tr><td>${esc(x.s.name)}</td><td>${esc((batchOf(x.s.batchId)||{}).name||'')}</td><td>${x.a.pres}</td><td>${x.a.tot}</td><td><span class="badge ${x.a.pct<75?'text-bg-danger':'text-bg-success'}">${x.a.pct}%</span></td></tr>`).join('')||'<tr><td colspan="5" class="text-muted">No attendance recorded.</td></tr>'}
+   </tbody></table></div></div></div>`;
+}
+
+/* =====================================================================
+   SETTINGS & BACKUP
+   ===================================================================== */
+function rData(){
+  const st=S.settings;
+  C().innerHTML=`<div class="row g-3">
+  <div class="col-lg-6"><div class="card border-0 shadow-sm h-100"><div class="card-body">
+    <h6 class="fw-bold mb-3"><i class="bi bi-building"></i> Coaching settings</h6>
+    <div class="d-flex align-items-center gap-3 mb-3 p-2 border rounded-3"><img src="${logoSrc()}" alt="logo" style="width:64px;height:64px;border-radius:14px;background:#fff;object-fit:contain;border:1px solid var(--bs-border-color)">
+     <div><div class="fw-semibold">Logo</div><div class="small text-muted mb-1">Shown on the sidebar, receipts, marksheets, ID cards, forms and vouchers.</div>
+     <button class="btn btn-sm btn-outline-primary" onclick="document.getElementById('logoFile').click()"><i class="bi bi-upload"></i> Upload your own</button>
+     ${S.settings.logo?'<button class="btn btn-sm btn-outline-secondary" onclick="resetLogo()">Use default</button>':''}
+     <input type="file" id="logoFile" accept="image/*" class="d-none" onchange="pickLogo(this)"></div></div>
+    <label class="form-label">Coaching name</label><input id="s_name" class="form-control mb-2" value="${esc(st.name)}">
+    <label class="form-label">Phone</label><input id="s_phone" class="form-control mb-2" value="${esc(st.phone||'')}">
+    <label class="form-label">Address</label><input id="s_addr" class="form-control mb-2" value="${esc(st.address||'')}">
+    <div class="row g-2"><div class="col-6"><label class="form-label">App PIN (optional)</label><input id="s_pin" name="tch-app-pin" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" class="form-control" value="${esc(st.pin||'')}" placeholder="leave empty = no lock"></div>
+    <div class="col-6"><label class="form-label">Backup reminder every (days)</label><input id="s_bd" type="number" class="form-control" value="${num(st.backupDays)||7}"></div></div>
+    <div class="form-text mb-3">PIN is a simple screen lock to keep casual visitors out — it is not encryption.</div>
+    <button class="btn btn-primary" onclick="saveSettings()"><i class="bi bi-check2"></i> Save settings</button>
+  </div></div></div>
+  <div class="col-lg-6"><div class="card border-0 shadow-sm h-100"><div class="card-body">
+    <h6 class="fw-bold mb-3"><i class="bi bi-cloud-arrow-down-fill"></i> Backup & restore</h6>
+    <div class="d-flex flex-wrap gap-2 mb-2"><button class="btn btn-primary" onclick="exportJSON()"><i class="bi bi-download"></i> Export backup (JSON)</button>
+    <button class="btn btn-outline-primary" onclick="document.getElementById('impJSON').click()"><i class="bi bi-upload"></i> Import backup</button>
+    <input type="file" id="impJSON" accept=".json" class="d-none" onchange="importJSON(this)"></div>
+    <div class="small text-muted mb-3">Last backup: <b>${st.lastBackup||'never'}</b>. Data lives only in this browser — export regularly and keep the file safe (Google Drive / pen drive).</div>
+    <h6 class="fw-bold">Export to Excel (CSV)</h6>
+    <div class="d-flex flex-wrap gap-2 mb-3"><button class="btn btn-outline-secondary btn-sm" onclick="exportStudentsCSV()">Students</button><button class="btn btn-outline-secondary btn-sm" onclick="exportPaymentsCSV()">Payments</button><button class="btn btn-outline-secondary btn-sm" onclick="exportExpensesCSV()">Expenses</button></div>
+    <h6 class="fw-bold">Other</h6>
+    <div class="d-flex flex-wrap gap-2"><button class="btn btn-outline-info btn-sm" onclick="loadDemo()"><i class="bi bi-magic"></i> Load sample data</button><button class="btn btn-outline-danger btn-sm" onclick="wipeAll()"><i class="bi bi-exclamation-triangle"></i> Erase all data</button></div>
+  </div></div></div></div>`;
+}
+function saveSettings(){
+  const v=i=>document.getElementById(i).value.trim();
+  S.settings.name=v('s_name')||'Tasrif Coaching Home';S.settings.phone=v('s_phone');S.settings.address=v('s_addr');
+  S.settings.pin=normPin(document.getElementById('s_pin').value);S.settings.backupDays=num(v('s_bd'))||7;
+  save();buildNav();toast('Settings saved','success');
+}
+function exportJSON(){S.settings.lastBackup=todayISO();save();dl('tasrif-backup-'+todayISO()+'.json',JSON.stringify(S,null,2),'application/json');toast('Backup downloaded','success');if(tab==='dashboard'||tab==='data')render();}
+function importJSON(inp){
+  const f=inp.files[0];if(!f)return;const r=new FileReader();
+  r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.students)throw 0;if(!confirm('Replace ALL current data with this backup?'))return;
+    localStorage.setItem(KEY,JSON.stringify(d));S=load();save();applyTheme();buildNav();render();toast('Backup restored','success');}catch(e){toast('Invalid backup file','danger');}};
+  r.readAsText(f);inp.value='';
+}
+function exportStudentsCSV(){dl('students-'+todayISO()+'.csv',csvOf([['Name','Roll','Guardian','Phone','Batch','MonthlyFee','Discount','JoinDate','Status','TotalDue'],...S.students.map(s=>[s.name,s.roll,s.guardian,s.phone,(batchOf(s.batchId)||{}).name||'',s.monthlyFee,s.discount||0,s.joinDate,s.active!==false?'Active':'Inactive',totalDue(s)])]),'text/csv');}
+function exportPaymentsCSV(){dl('payments-'+todayISO()+'.csv',csvOf([['Receipt','Date','Student','Batch','FeeMonth','Amount','Method','Note'],...S.payments.map(p=>['#'+p.no,p.date,(student(p.studentId)||{}).name||'',(batchOf((student(p.studentId)||{}).batchId)||{}).name||'',p.month,p.amount,p.method,p.note])]),'text/csv');}
+function exportExpensesCSV(){dl('expenses-'+todayISO()+'.csv',csvOf([['Date','Title','Category','Amount'],...S.expenses.map(e=>[e.date,e.title,e.category,e.amount])]),'text/csv');}
+function wipeAll(){if(!confirm('Erase ALL data permanently? Export a backup first!'))return;if(!confirm('Really erase everything?'))return;S=blank();save();go('dashboard');toast('All data erased');}
+function loadDemo(){
+  if(S.students.length&&!confirm('This will REPLACE current data with sample data. Continue?'))return;
+  S=blank();const names=['Rahim Uddin','Karim Hossain','Nusrat Jahan','Sadia Akter','Tanvir Ahmed','Mim Chowdhury','Rafi Islam','Farhana Yasmin','Imran Khan','Sumaiya Begum','Arif Hasan','Lamia Noor'];
+  const bs=[['Class 8 — Morning','Math & Science','7:00–8:30 AM','Sat–Wed',800],['Class 9 — Evening','All subjects','5:00–6:30 PM','Sat–Wed',1200],['SSC Batch','Physics & Chemistry','3:00–4:30 PM','Sun–Thu',1500]];
+  bs.forEach(b=>S.batches.push({id:uid(),name:b[0],subject:b[1],time:b[2],days:b[3],monthlyFee:b[4]}));
+  const jd=lastMonths(3)[0]+'-01';
+  names.forEach((n,i)=>{const b=S.batches[i%3];S.students.push({id:uid(),name:n,roll:'TCH-'+String(i+1).padStart(3,'0'),phone:'01711'+String(100000+i*7919).slice(0,6),guardian:'Guardian of '+n.split(' ')[0],batchId:b.id,monthlyFee:b.monthlyFee,discount:i%5===0?100:0,admissionFee:0,joinDate:jd,active:true});});
+  S.counters.stu=names.length+1;
+  S.students.forEach((s,i)=>{if(i%3!==0){const no=S.counters.pay++;for(const m of monthsRange(jm(s),thisMonth())){if(i%4===1&&m===thisMonth())continue;S.payments.push({id:uid(),no,studentId:s.id,month:m,amount:billFor(s,m),method:['Cash','bKash','Nagad'][i%3],date:m+'-10',note:''});}}});
+  for(let k=0;k<6;k++){const d=new Date();d.setDate(d.getDate()-k);const ds=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());S.attendance[ds]={};S.batches.forEach(b=>{S.attendance[ds][b.id]={};batchStudents(b.id).forEach((s,j)=>S.attendance[ds][b.id][s.id]=((j+k)%5===0)?'A':'P');});}
+  S.expenses.push({id:uid(),title:'Room rent',category:'Rent',amount:6000,date:thisMonth()+'-05'},{id:uid(),title:'Teacher salary',category:'Teacher salary',amount:9000,date:thisMonth()+'-07'});
+  const ex={id:uid(),name:'Half-yearly Exam',batchId:S.batches[0].id,date:todayISO(),subjects:['Bangla','English','Math','Science'].map(n=>({id:uid(),name:n,full:100,pass:33}))};
+  S.exams.push(ex);S.marks[ex.id]={};
+  batchStudents(S.batches[0].id).forEach((s,i)=>{S.marks[ex.id][s.id]={};ex.subjects.forEach((sub,j)=>{S.marks[ex.id][s.id][sub.id]=((i*37+j*17)%58)+(i===2&&j===1?10:42);});});
+  save();go('dashboard');toast('Sample data loaded','success');
+}
+
+/* =====================================================================
+   EXAMS, ID CARDS, FORMS, BANGLA (i18n), THEME, LOCK, INIT
+   ===================================================================== */
+/* ---------- Bangla (i18n): translates labels on screen, in modals and in print ---------- */
+const LANG=S.settings.lang==='bn'?'bn':'en';
+const tr=s=>(LANG==='bn'&&BN[s])||s;
+const BNDIG='০১২৩৪৫৬৭৮৯';
+const BN={
+'Dashboard':'ড্যাশবোর্ড','Students':'শিক্ষার্থী','Batches':'ব্যাচ','Attendance':'উপস্থিতি','Exams & Results':'পরীক্ষা ও ফলাফল','Fees & Dues':'ফি ও বকেয়া','Payments & Receipts':'পেমেন্ট ও রশিদ','Reminders (Auto)':'রিমাইন্ডার (অটো)','Expenses':'খরচ','Reports':'রিপোর্ট','ID Cards & Forms':'আইডি কার্ড ও ফর্ম','Settings & Backup':'সেটিংস ও ব্যাকআপ',
+'Management Suite':'ম্যানেজমেন্ট সুইট','Saved on this device':'এই ডিভাইসে সংরক্ষিত','Unlock':'আনলক','Enter PIN':'পিন দিন','Wrong PIN':'ভুল পিন',
+'Active students':'সক্রিয় শিক্ষার্থী','Total outstanding dues':'মোট বকেয়া','Attendance today':'আজকের উপস্থিতি','Net profit':'নিট মুনাফা','Net loss':'নিট লোকসান','Fee collection rate':'ফি আদায়ের হার','New this month':'এ মাসের নতুন','admissions':'ভর্তি','Income':'আয়','Expense':'ব্যয়','Income vs Expense (last 6 months)':'আয় বনাম ব্যয় (গত ৬ মাস)',"This month's fees":'এ মাসের ফি','Top unpaid students':'সর্বোচ্চ বকেয়াদার','Send reminders':'রিমাইন্ডার পাঠান','Smart alerts':'স্মার্ট সতর্কতা',"Today's classes":'আজকের ক্লাস','Take attendance':'উপস্থিতি নিন','Marked':'নেওয়া হয়েছে','Quick actions':'দ্রুত কাজ','Add student':'শিক্ষার্থী যোগ করুন','Collect fees':'ফি আদায়','Add expense':'খরচ যোগ করুন','Backup':'ব্যাকআপ','Backup now':'এখনই ব্যাকআপ','No dues — everyone is settled.':'কোনো বকেয়া নেই — সবাই পরিশোধ করেছে।','No attendance concerns right now 👍':'এখন উপস্থিতি নিয়ে কোনো সমস্যা নেই 👍','No batches yet.':'এখনও কোনো ব্যাচ নেই।','Backup reminder:':'ব্যাকআপ রিমাইন্ডার:','Welcome! Start by creating a':'স্বাগতম! শুরু করতে একটি',
+'Student':'শিক্ষার্থী','Roll':'রোল','Batch':'ব্যাচ','Fee':'ফি','Phone':'ফোন','Due':'বকেয়া','Status':'অবস্থা','Actions':'অ্যাকশন','Name':'নাম','Total due':'মোট বকেয়া','Bill':'বিল','Paid':'পরিশোধিত','Unpaid':'অপরিশোধিত','Partial':'আংশিক','Clear':'পরিষ্কার','Active':'সক্রিয়','Inactive':'নিষ্ক্রিয়','Balance (cumulative)':'ব্যালেন্স (ক্রমপুঞ্জিত)','Receipt':'রশিদ','Date':'তারিখ','For month':'মাসের জন্য','Amount':'পরিমাণ','Method':'পদ্ধতি','Last reminded':'সর্বশেষ রিমাইন্ড','Send':'পাঠান','Title':'শিরোনাম','Category':'বিভাগ','Month':'মাস',
+'Cash':'নগদ','bKash':'বিকাশ','Nagad':'নগদ (অ্যাপ)','Rocket':'রকেট','Bank':'ব্যাংক','Other':'অন্যান্য','Teacher salary':'শিক্ষকের বেতন','Rent':'ভাড়া','Electricity':'বিদ্যুৎ','Internet':'ইন্টারনেট','Stationery':'স্টেশনারি','Marketing':'মার্কেটিং','Maintenance':'রক্ষণাবেক্ষণ',
+'Cancel':'বাতিল','Save':'সংরক্ষণ','Edit':'সম্পাদনা','Delete':'মুছুন','Close':'বন্ধ','Print':'প্রিন্ট','Remove':'সরান','Remind':'রিমাইন্ড','Collect':'আদায়','Save settings':'সেটিংস সংরক্ষণ','Add batch':'ব্যাচ যোগ করুন','Add payment':'পেমেন্ট যোগ করুন','Save & show receipt':'সংরক্ষণ ও রশিদ দেখুন','Print report':'রিপোর্ট প্রিন্ট','Search…':'খুঁজুন…',
+'All batches':'সব ব্যাচ','All status':'সব অবস্থা','Has dues':'বকেয়া আছে','Search name / roll / phone…':'নাম / রোল / ফোন দিয়ে খুঁজুন…','Search…':'খুঁজুন…','Search student / receipt no…':'শিক্ষার্থী / রশিদ নং খুঁজুন…','Add Student':'শিক্ষার্থী যোগ করুন','Edit Student':'শিক্ষার্থী সম্পাদনা','Full name *':'পূর্ণ নাম *','Roll / ID':'রোল / আইডি','(auto if blank)':'(ফাঁকা থাকলে অটো)','Phone (WhatsApp)':'ফোন (হোয়াটসঅ্যাপ)','Guardian name':'অভিভাবকের নাম','Joining date':'ভর্তির তারিখ','Monthly fee ৳':'মাসিক ফি ৳','Discount ৳':'ছাড় ৳','Admission fee ৳':'ভর্তি ফি ৳','Note':'নোট','Active student':'সক্রিয় শিক্ষার্থী','Date of birth':'জন্ম তারিখ','Gender':'লিঙ্গ','Male':'ছেলে','Female':'মেয়ে','Blood group':'রক্তের গ্রুপ','Address':'ঠিকানা','Photo (for ID card)':'ছবি (আইডি কার্ডের জন্য)','Guardian':'অভিভাবক','Joined':'ভর্তি','Fee history':'ফি ইতিহাস','Exam results':'পরীক্ষার ফলাফল','ID card':'আইডি কার্ড','Admission form':'ভর্তি ফর্ম',
+'Batch name *':'ব্যাচের নাম *','Class / Subject':'শ্রেণি / বিষয়','Time':'সময়','Class days':'ক্লাসের দিন','Default monthly fee ৳':'ডিফল্ট মাসিক ফি ৳','Add Batch':'ব্যাচ যোগ','Edit Batch':'ব্যাচ সম্পাদনা',
+'All present':'সবাই উপস্থিত','Clear':'মুছুন','Notify absentees':'অনুপস্থিতদের জানান','Present':'উপস্থিত','Absent':'অনুপস্থিত','Late':'দেরি','auto-saved':'অটো-সেভ','Create a batch first.':'আগে একটি ব্যাচ তৈরি করুন।','No active students in this batch.':'এই ব্যাচে কোনো সক্রিয় শিক্ষার্থী নেই।',
+'Collect payment':'পেমেন্ট আদায়','Amount ৳':'পরিমাণ ৳','Note':'নোট','Billed':'বিল','Pending':'অপেক্ষমান','MONEY RECEIPT':'টাকা প্রাপ্তি রশিদ','Receipt No.':'রশিদ নং','Student':'শিক্ষার্থী','Fee months':'ফি-এর মাস','Amount Received':'গৃহীত টাকা','Total remaining due':'মোট অবশিষ্ট বকেয়া','Received by':'গ্রহণকারী','— Thank you · ধন্যবাদ —':'— ধন্যবাদ —','Send to guardian':'অভিভাবককে পাঠান',
+'Message template':'মেসেজ টেমপ্লেট','Save template':'টেমপ্লেট সংরক্ষণ','Reset':'রিসেট','Print due list':'বকেয়া তালিকা প্রিন্ট','Copy all messages':'সব মেসেজ কপি','Export due list (CSV)':'বকেয়া তালিকা (CSV)','No dues to remind. Great!':'রিমাইন্ড করার মতো কোনো বকেয়া নেই। চমৎকার!',
+'Total:':'মোট:','No expenses in this month.':'এ মাসে কোনো খরচ নেই।','Income by method':'পদ্ধতি অনুযায়ী আয়','Expenses by category':'বিভাগ অনুযায়ী খরচ','Students billed':'বিলকৃত শিক্ষার্থী','Students':'শিক্ষার্থী','Billed':'বিল','Collected (fee month)':'আদায় (ফি মাস)','Pending':'বাকি','Avg attendance':'গড় উপস্থিতি','Present':'উপস্থিত','Classes':'ক্লাস','%':'%',
+'Coaching settings':'কোচিং সেটিংস','Coaching name':'কোচিংয়ের নাম','App PIN (optional)':'অ্যাপ পিন (ঐচ্ছিক)','Backup reminder every (days)':'ব্যাকআপ রিমাইন্ডার (দিন)','Backup & restore':'ব্যাকআপ ও রিস্টোর','Export backup (JSON)':'ব্যাকআপ এক্সপোর্ট (JSON)','Import backup':'ব্যাকআপ ইম্পোর্ট','Export to Excel (CSV)':'এক্সেলে এক্সপোর্ট (CSV)','Other':'অন্যান্য','Load sample data':'নমুনা ডেটা লোড','Erase all data':'সব ডেটা মুছুন','Save':'সংরক্ষণ',
+'Student saved':'শিক্ষার্থী সংরক্ষিত','Batch saved':'ব্যাচ সংরক্ষিত','Settings saved':'সেটিংস সংরক্ষিত','Expense added':'খরচ যোগ হয়েছে','Name is required':'নাম আবশ্যক','Enter a valid amount':'সঠিক পরিমাণ দিন','Backup downloaded':'ব্যাকআপ ডাউনলোড হয়েছে','Template saved':'টেমপ্লেট সংরক্ষিত','Exam saved':'পরীক্ষা সংরক্ষিত','Marks saved':'নম্বর সংরক্ষিত',
+/* exams */
+'New exam':'নতুন পরীক্ষা','Edit exam':'পরীক্ষা সম্পাদনা','Exam name *':'পরীক্ষার নাম *','Exam date':'পরীক্ষার তারিখ','Subjects & marks':'বিষয় ও নম্বর','Subjects':'বিষয়','Marks entered':'নম্বর এন্ট্রি','Pass rate':'পাসের হার','Topper:':'শীর্ষ:','Enter marks':'নম্বর দিন','Results':'ফলাফল','Result':'ফলাফল','Result:':'ফলাফল:','Pos':'অবস্থান','Position':'মেধাক্রম','Position:':'মেধাক্রম:','Total':'মোট','GPA':'জিপিএ','GPA:':'জিপিএ:','Grade':'গ্রেড','Pass':'উত্তীর্ণ','Fail':'অকৃতকার্য','Full':'পূর্ণমান','Obtained':'প্রাপ্ত','GP':'জিপি','Exam':'পরীক্ষা','Bangla':'বাংলা','English':'ইংরেজি','Math':'গণিত','Science':'বিজ্ঞান','Class teacher':'শ্রেণি শিক্ষক','Director':'পরিচালক','Print merit list':'মেধা তালিকা প্রিন্ট','Print all marksheets':'সব মার্কশিট প্রিন্ট','Export CSV':'CSV এক্সপোর্ট','Notify guardians':'অভিভাবকদের জানান','Marksheet':'মার্কশিট','PROGRESS REPORT / MARKSHEET':'অগ্রগতি প্রতিবেদন / মার্কশিট','MERIT LIST':'মেধা তালিকা','Attendance:':'উপস্থিতি:','Exam date':'পরীক্ষার তারিখ','No exams yet. Create your first exam.':'এখনও কোনো পরীক্ষা নেই। প্রথম পরীক্ষা তৈরি করুন।','Leave blank for absent. Press Enter to jump to the next box.':'অনুপস্থিত হলে ফাঁকা রাখুন। পরের ঘরে যেতে Enter চাপুন।','No students in this batch':'এই ব্যাচে কোনো শিক্ষার্থী নেই','Create exams, enter marks, and get auto-graded results with merit position (Bangladesh GPA 5.00 scale).':'পরীক্ষা তৈরি করুন, নম্বর দিন — স্বয়ংক্রিয়ভাবে গ্রেড, জিপিএ ও মেধাক্রম পাবেন (বাংলাদেশ ৫.০০ স্কেল)।','One subject per line:  Name, Full marks, Pass marks  (pass is optional — default 33%).':'প্রতি লাইনে একটি বিষয়: নাম, পূর্ণমান, পাস নম্বর (পাস নম্বর ঐচ্ছিক — ডিফল্ট ৩৩%)।',
+/* docs */
+'Valid until':'মেয়াদ','ID valid until':'আইডির মেয়াদ','Print ID cards (listed)':'আইডি কার্ড প্রিন্ট (তালিকাভুক্ত)','Blank admission form':'ফাঁকা ভর্তি ফর্ম','STUDENT ID CARD':'শিক্ষার্থী পরিচয়পত্র','Valid until:':'মেয়াদ:','Joined:':'ভর্তি:','Blood':'রক্ত','Address:':'ঠিকানা:','Contact:':'যোগাযোগ:','Authorized signature':'অনুমোদনকারীর স্বাক্ষর','Keep this card safe':'কার্ডটি সযত্নে রাখুন','This card is the property of the coaching. If found, please return it to the address above.':'এই কার্ডটি কোচিংয়ের সম্পত্তি। পাওয়া গেলে উপরের ঠিকানায় ফেরত দিন।','Tip: add photos and details from Students → Edit.':'টিপস: শিক্ষার্থী → সম্পাদনা থেকে ছবি ও তথ্য যোগ করুন।','ADMISSION FORM':'ভর্তি ফর্ম','STUDENT INFORMATION':'শিক্ষার্থীর তথ্য','GUARDIAN INFORMATION':'অভিভাবকের তথ্য','ADMISSION DETAILS':'ভর্তির বিবরণ','FOR OFFICE USE ONLY':'শুধুমাত্র অফিসের ব্যবহারের জন্য','Student name':'শিক্ষার্থীর নাম','Previous school':'পূর্ববর্তী স্কুল','Father\'s name':'পিতার নাম','Mother\'s name':'মাতার নাম','Guardian name':'অভিভাবকের নাম','Mobile no.':'মোবাইল নং','Present address':'বর্তমান ঠিকানা','Batch / Class':'ব্যাচ / শ্রেণি','Joining date':'ভর্তির তারিখ','Monthly fee':'মাসিক ফি','Admission fee':'ভর্তি ফি','Discount':'ছাড়','Roll no.':'রোল নং','Receipt no.':'রশিদ নং','Admitted by':'ভর্তিকারী','Paste photo here':'এখানে ছবি লাগান','I hereby declare that the information given above is true. I agree to follow the rules of the coaching and to pay the monthly fee regularly.':'আমি ঘোষণা করছি যে উপরের তথ্য সত্য। আমি কোচিংয়ের নিয়ম মেনে চলব এবং নিয়মিত মাসিক ফি পরিশোধ করব।','Student signature':'শিক্ষার্থীর স্বাক্ষর','Guardian signature':'অভিভাবকের স্বাক্ষর','Director signature':'পরিচালকের স্বাক্ষর','Date:':'তারিখ:','Form no.':'ফর্ম নং',
+'PAYMENT VOUCHER':'পেমেন্ট ভাউচার','Voucher no.':'ভাউচার নং','Voucher':'ভাউচার','Paid to':'প্রাপক','Purpose':'উদ্দেশ্য','Payment method':'পেমেন্ট পদ্ধতি','Description / note':'বিবরণ / নোট','Amount in words:':'কথায়:','Prepared by':'প্রস্তুতকারী','Received by (payee)':'গ্রহণকারী (প্রাপক)','Approved by Director':'অনুমোদন: পরিচালক','Print vouchers':'ভাউচার প্রিন্ট','PDF':'পিডিএফ','Due list PDF':'বকেয়া তালিকা পিডিএফ','No phone':'ফোন নেই','Director':'পরিচালক','Save & show voucher':'সংরক্ষণ ও ভাউচার দেখুন','Payment':'পেমেন্ট','Logo':'লোগো','Upload your own':'নিজের লোগো আপলোড','Use default':'ডিফল্ট ব্যবহার','Remove PIN and open the app':'পিন সরিয়ে অ্যাপ খুলুন','Forgot PIN?':'পিন ভুলে গেছেন?','Not matched':'মেলেনি','Send SMS':'এসএমএস পাঠান','To:':'প্রাপক:','Copy number':'নম্বর কপি','Copy message':'মেসেজ কপি','Open SMS app':'এসএমএস অ্যাপ খুলুন'
+};
+const BNP=[['Billed ','বিল '],['Paid ','পরিশোধ '],['Pending ','বাকি '],['Present ','উপস্থিত '],['Absent ','অনুপস্থিত '],['Late ','দেরি '],['Unmarked ','অচিহ্নিত '],['Receipt #','রশিদ #'],['Advance ','অগ্রিম '],['Guardian: ','অভিভাবক: '],['Last backup: ','সর্বশেষ ব্যাকআপ: ']];
+function trText(n){
+  const raw=n.nodeValue;if(!raw||!raw.trim())return;
+  const trim=raw.trim();let out=null;
+  const m=trim.match(/^([^\p{L}\p{N}#]*)([\s\S]*)$/u);
+  if(BN[trim])out=BN[trim];
+  else if(m&&m[2]&&BN[m[2]])out=m[1]+BN[m[2]];
+  else{for(const p of BNP){if(trim.startsWith(p[0])){out=p[1]+trim.slice(p[0].length);break;}}}
+  let v=out?raw.replace(trim,()=>out):raw;
+  v=v.replace(/[0-9]/g,d=>BNDIG[d]);
+  if(v!==raw)n.nodeValue=v;
+}
+function trNode(root){
+  if(LANG!=='bn'||!root)return;
+  if(root.nodeType===3){const p=root.parentNode&&root.parentNode.nodeName;if(!/^(SCRIPT|STYLE|TEXTAREA)$/.test(p||''))trText(root);return;}
+  if(root.nodeType!==1||/^(SCRIPT|STYLE)$/.test(root.nodeName))return;
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const l=[];while(w.nextNode())l.push(w.currentNode);
+  l.forEach(n=>{if(!/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode.nodeName))trText(n);});
+  root.querySelectorAll('[placeholder]').forEach(e=>{const p=e.getAttribute('placeholder');if(BN[p])e.setAttribute('placeholder',BN[p]);});
+}
+function toggleLang(){S.settings.lang=LANG==='bn'?'en':'bn';save();location.reload();}
+document.querySelectorAll('.langbtn').forEach(b=>b.textContent=LANG==='bn'?'EN':'বাংলা');
+if(LANG==='bn'){
+  trNode(document.body);
+  new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(trNode))).observe(document.body,{childList:true,subtree:true});
+}
+
+/* ---------- Exams & Results (Bangladesh GPA 5.00 scale) ---------- */
+const GRADES=[[80,'A+',5],[70,'A',4],[60,'A-',3.5],[50,'B',3],[40,'C',2],[33,'D',1]];
+function gradeOf(v,full,pass){
+  if(v<pass)return {l:'F',p:0};
+  const pc=full?v*100/full:0;
+  for(const g of GRADES)if(pc>=g[0])return {l:g[1],p:g[2]};
+  return {l:'F',p:0};
+}
+function gpaLetter(g){return g>=5?'A+':g>=4?'A':g>=3.5?'A-':g>=3?'B':g>=2?'C':g>=1?'D':'F';}
+const examOf=id=>S.exams.find(e=>e.id===id);
+function examStudents(ex){const mk=S.marks[ex.id]||{};return S.students.filter(s=>s.batchId===ex.batchId&&(s.active!==false||mk[s.id]));}
+function examResult(ex,s){
+  const mk=(S.marks[ex.id]||{})[s.id]||{};
+  let total=0,full=0,pts=0,entered=0,fail=false;
+  const rows=ex.subjects.map(sub=>{
+    const raw=mk[sub.id],has=raw!==undefined&&raw!==null&&raw!=='';
+    const v=has?num(raw):null;full+=sub.full;
+    let g={l:'F',p:0};
+    if(has){entered++;total+=v;g=gradeOf(v,sub.full,sub.pass);}
+    if(g.l==='F')fail=true;
+    pts+=g.p;return {sub,v,g};
+  });
+  const n=ex.subjects.length||1;
+  const gpa=fail?0:Math.round(pts/n*100)/100;
+  return {rows,total,full,gpa,fail,entered,grade:fail?'F':gpaLetter(gpa),status:entered===0?'Pending':fail?'Fail':'Pass'};
+}
+function examRanking(ex){
+  const rows=examStudents(ex).map(s=>({s,r:examResult(ex,s)}));
+  rows.sort((a,b)=>((a.r.entered===0)-(b.r.entered===0))||(a.r.fail-b.r.fail)||(b.r.gpa-a.r.gpa)||(b.r.total-a.r.total)||(a.s.name||'').localeCompare(b.s.name||''));
+  let pos=0;rows.forEach(x=>{x.pos=x.r.entered>0?++pos:null;});
+  return rows;
+}
+function rExams(){
+  C().innerHTML=`<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3"><div class="text-muted">Create exams, enter marks, and get auto-graded results with merit position (Bangladesh GPA 5.00 scale).</div><button class="btn btn-primary" onclick="examModal()"><i class="bi bi-plus-lg"></i> New exam</button></div>
+  ${S.exams.length?`<div class="row g-3">${S.exams.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')).map(ex=>{
+    const rk=examRanking(ex),ent=rk.filter(x=>x.r.entered>0).length,ps=rk.filter(x=>x.r.status==='Pass').length,top=rk[0]&&rk[0].pos?rk[0]:null;
+    return `<div class="col-md-6 col-xl-4"><div class="card border-0 shadow-sm h-100"><div class="card-body">
+     <div class="d-flex justify-content-between gap-2"><h5 class="fw-bold mb-0">${esc(ex.name)}</h5><span class="badge text-bg-primary align-self-start">${esc((batchOf(ex.batchId)||{}).name||'—')}</span></div>
+     <div class="text-muted small mb-3"><i class="bi bi-calendar-event"></i> ${esc(ex.date||'')}</div>
+     <div class="row text-center g-2 mb-3">
+       <div class="col-4"><div class="fs-5 fw-bold">${ex.subjects.length}</div><div class="small text-muted">Subjects</div></div>
+       <div class="col-4"><div class="fs-5 fw-bold">${ent}/${rk.length}</div><div class="small text-muted">Marks entered</div></div>
+       <div class="col-4"><div class="fs-5 fw-bold">${ent?Math.round(ps*100/ent)+'%':'—'}</div><div class="small text-muted">Pass rate</div></div></div>
+     ${top?`<div class="small mb-3">🏆 <span class="text-muted">Topper:</span> <b>${esc(top.s.name)}</b> <span class="badge text-bg-success">${top.r.gpa.toFixed(2)}</span></div>`:''}
+     <div class="d-flex flex-wrap gap-2"><button class="btn btn-sm btn-primary" onclick="marksModal('${ex.id}')"><i class="bi bi-pencil-square"></i> Enter marks</button>
+     <button class="btn btn-sm btn-success" onclick="resultsModal('${ex.id}')"><i class="bi bi-trophy"></i> Results</button>
+     <button class="btn btn-sm btn-outline-secondary" onclick="examModal('${ex.id}')"><i class="bi bi-pencil"></i></button>
+     <button class="btn btn-sm btn-outline-danger" onclick="delExam('${ex.id}')"><i class="bi bi-trash"></i></button></div>
+    </div></div></div>`;}).join('')}</div>`
+  :`<div class="card border-0 shadow-sm"><div class="card-body">${empty('📝','No exams yet. Create your first exam.')}</div></div>`}`;
+}
+function examModal(id){
+  if(!S.batches.length){toast('Create a batch first','warning');return;}
+  const ex=id?examOf(id):{name:'',batchId:S.batches[0].id,date:todayISO(),subjects:[{name:'Bangla',full:100,pass:33},{name:'English',full:100,pass:33},{name:'Math',full:100,pass:33}]};
+  showModal(`<div class="modal-header"><h5 class="modal-title">${id?'Edit exam':'New exam'}</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+  <div class="modal-body"><div class="row g-3">
+   <div class="col-12"><label class="form-label">Exam name *</label><input id="x_name" class="form-control" placeholder="Half-yearly Exam 2026" value="${esc(ex.name)}"></div>
+   <div class="col-6"><label class="form-label">Batch</label><select id="x_batch" class="form-select">${S.batches.map(b=>`<option value="${b.id}" ${b.id===ex.batchId?'selected':''}>${esc(b.name)}</option>`).join('')}</select></div>
+   <div class="col-6"><label class="form-label">Exam date</label><input type="date" id="x_date" class="form-control" value="${esc(ex.date||todayISO())}"></div>
+   <div class="col-12"><label class="form-label">Subjects & marks</label><textarea id="x_subs" class="form-control" rows="6">${esc(ex.subjects.map(s=>s.name+', '+s.full+', '+s.pass).join('\n'))}</textarea>
+   <div class="form-text">One subject per line:  Name, Full marks, Pass marks  (pass is optional — default 33%).</div></div>
+  </div></div>
+  <div class="modal-footer"><button class="btn btn-light" data-bs-dismiss="modal">Cancel</button><button class="btn btn-primary" onclick="saveExam('${id||''}')">Save</button></div>`);
+}
+function saveExam(id){
+  const name=document.getElementById('x_name').value.trim();
+  const lines=document.getElementById('x_subs').value.split('\n').map(l=>l.trim()).filter(Boolean);
+  if(!name||!lines.length){toast('Exam name and at least one subject are required','danger');return;}
+  const old=id?examOf(id).subjects:[];
+  const subjects=lines.map(l=>{const p=l.split(',').map(x=>x.trim());const full=num(p[1])||100;
+    const pass=(p[2]!==undefined&&p[2]!=='')?num(p[2]):Math.round(full*0.33);const o=old.find(x=>x.name===p[0]);
+    return {id:o?o.id:uid(),name:p[0],full,pass};});
+  const data={name,batchId:document.getElementById('x_batch').value,date:document.getElementById('x_date').value||todayISO(),subjects};
+  if(id)Object.assign(examOf(id),data);else{const ex=Object.assign({id:uid()},data);S.exams.push(ex);S.marks[ex.id]={};}
+  save();hideModal();render();toast('Exam saved','success');
+}
+function delExam(id){if(!confirm('Delete this exam and all its marks?'))return;S.exams=S.exams.filter(e=>e.id!==id);delete S.marks[id];save();render();}
+function marksModal(id){
+  const ex=examOf(id),sts=examStudents(ex).sort((a,b)=>(a.roll||'').localeCompare(b.roll||'')||(a.name||'').localeCompare(b.name||''));
+  if(!sts.length){toast('No students in this batch','warning');return;}
+  const mk=S.marks[id]||{};
+  showModal(`<div class="modal-header"><h5 class="modal-title">✍️ Enter marks <small class="text-muted">${esc(ex.name)}</small></h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+  <div class="modal-body"><div class="small text-muted mb-2">Leave blank for absent. Press Enter to jump to the next box.</div>
+  <div class="table-responsive"><table class="table table-sm align-middle" id="mTable"><thead><tr><th>Student</th>${ex.subjects.map(s=>`<th style="min-width:90px">${esc(s.name)}<div class="small text-muted fw-normal">/${s.full}</div></th>`).join('')}</tr></thead><tbody>
+  ${sts.map(s=>`<tr><td><b>${esc(s.name)}</b><div class="small text-muted">${esc(s.roll||'')}</div></td>${ex.subjects.map(sub=>{const val=mk[s.id]&&mk[s.id][sub.id]!==undefined?mk[s.id][sub.id]:'';return `<td><input type="number" min="0" max="${sub.full}" step="0.5" class="form-control form-control-sm" id="m_${s.id}_${sub.id}" value="${val}" onkeydown="markNext(event)"></td>`;}).join('')}</tr>`).join('')}
+  </tbody></table></div></div>
+  <div class="modal-footer"><button class="btn btn-light" data-bs-dismiss="modal">Cancel</button><button class="btn btn-primary" onclick="saveMarks('${id}')"><i class="bi bi-check2"></i> Save</button></div>`,'xl');
+}
+function markNext(e){if(e.key!=='Enter')return;e.preventDefault();const ins=[...document.querySelectorAll('#mTable input')],i=ins.indexOf(e.target);if(ins[i+1])ins[i+1].focus();}
+function saveMarks(id){
+  const ex=examOf(id);S.marks[id]=S.marks[id]||{};
+  examStudents(ex).forEach(s=>{
+    const o={};
+    ex.subjects.forEach(sub=>{const el=document.getElementById('m_'+s.id+'_'+sub.id);if(el&&el.value!=='')o[sub.id]=Math.min(sub.full,Math.max(0,num(el.value)));});
+    if(Object.keys(o).length)S.marks[id][s.id]=o;else delete S.marks[id][s.id];
+  });
+  save();hideModal();render();toast('Marks saved','success');
+}
+function resultsModal(id){
+  const ex=examOf(id),rk=examRanking(ex);
+  const badge=r=>r.status==='Pass'?'<span class="badge text-bg-success">Pass</span>':r.status==='Fail'?'<span class="badge text-bg-danger">Fail</span>':'<span class="badge text-bg-secondary">Pending</span>';
+  showModal(`<div class="modal-header"><h5 class="modal-title">🏆 Results <small class="text-muted">${esc(ex.name)}</small></h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+  <div class="modal-body">${rk.length?`<div class="table-responsive"><table class="table table-sm table-hover align-middle"><thead><tr><th>Pos</th><th>Student</th><th>Roll</th>${ex.subjects.map(s=>`<th class="text-center">${esc(s.name)}<div class="small text-muted fw-normal">/${s.full}</div></th>`).join('')}<th>Total</th><th>GPA</th><th>Grade</th><th>Result</th><th></th></tr></thead><tbody>
+  ${rk.map(x=>`<tr><td><b>${x.pos||'—'}</b></td><td><b>${esc(x.s.name)}</b></td><td>${esc(x.s.roll||'')}</td>
+   ${x.r.rows.map(c=>`<td class="text-center ${c.v!==null&&c.g.l==='F'?'text-danger fw-bold':''}">${c.v===null?'—':c.v}<div class="small text-muted">${c.v===null?'':c.g.l}</div></td>`).join('')}
+   <td>${x.r.total}/${x.r.full}</td><td><b>${x.r.entered?x.r.gpa.toFixed(2):'—'}</b></td><td>${x.r.entered?x.r.grade:'—'}</td><td>${badge(x.r)}</td>
+   <td><button class="btn btn-sm btn-outline-primary" onclick="marksheetModal('${id}','${x.s.id}')"><i class="bi bi-file-earmark-text"></i></button></td></tr>`).join('')}
+  </tbody></table></div>`:empty('👨‍🎓','No students in this batch')}</div>
+  <div class="modal-footer flex-wrap"><button class="btn btn-outline-primary" onclick="printMerit('${id}')"><i class="bi bi-printer"></i> Print merit list</button><button class="btn btn-outline-danger" onclick="printMerit('${id}','pdf')"><i class="bi bi-file-earmark-pdf"></i> PDF</button>
+   <button class="btn btn-outline-primary" onclick="printAllMarksheets('${id}')"><i class="bi bi-files"></i> Print all marksheets</button><button class="btn btn-outline-danger" onclick="printAllMarksheets('${id}','pdf')"><i class="bi bi-file-earmark-pdf"></i> PDF</button>
+   <button class="btn btn-outline-secondary" onclick="exportResultsCSV('${id}')"><i class="bi bi-filetype-csv"></i> Export CSV</button>
+   <button class="btn btn-success" onclick="notifyResults('${id}')">${WA} Notify guardians</button></div>`,'xl');
+}
+function marksheetHTML(ex,s){
+  const r=examResult(ex,s),rk=examRanking(ex),me=rk.find(x=>x.s.id===s.id),b=batchOf(s.batchId)||{};
+  const att=attStats(s,(ex.date||todayISO()).slice(0,7)),nEnt=rk.filter(x=>x.r.entered>0).length;
+  const td='style="font-weight:600"';
+  return `<div style="font-family:inherit;color:#111;padding:22px 28px;max-width:720px;margin:auto;font-size:13px;border:2px solid #312e81;background:#fff">
+   <div style="text-align:center;border-bottom:2px solid #312e81;padding-bottom:8px;margin-bottom:10px">${logoImg(54)}${brandName(21)}
+    <div style="font-size:11px;color:#555">${esc(S.settings.address||'')}${S.settings.address&&S.settings.phone?' · ':''}${esc(S.settings.phone||'')}</div>
+    <div style="margin-top:6px;font-weight:700;letter-spacing:1px">PROGRESS REPORT / MARKSHEET</div><div>${esc(ex.name)}</div></div>
+   <table style="width:100%;margin-bottom:10px"><tr><td ${td}>Student</td><td>${esc(s.name)}</td><td ${td}>Roll</td><td>${esc(s.roll||'—')}</td></tr>
+    <tr><td ${td}>Batch</td><td>${esc(b.name||'—')}</td><td ${td}>Exam date</td><td>${esc(ex.date||'')}</td></tr>
+    <tr><td ${td}>Guardian</td><td>${esc(s.guardian||'—')}</td><td ${td}>Position</td><td>${me&&me.pos?me.pos+' / '+nEnt:'—'}</td></tr></table>
+   <table style="width:100%;border-collapse:collapse" border="1" cellpadding="5"><thead style="background:#eef2ff"><tr><th align="left">Subject</th><th>Full</th><th>Pass</th><th>Obtained</th><th>Grade</th><th>GP</th></tr></thead><tbody>
+   ${r.rows.map(c=>`<tr><td>${esc(c.sub.name)}</td><td align="center">${c.sub.full}</td><td align="center">${c.sub.pass}</td><td align="center" style="${c.v!==null&&c.g.l==='F'?'color:#dc2626;font-weight:700':''}">${c.v===null?'—':c.v}</td><td align="center">${c.v===null?'—':c.g.l}</td><td align="center">${c.v===null?'—':c.g.p.toFixed(2)}</td></tr>`).join('')}
+   <tr style="font-weight:700;background:#f8fafc"><td>Total</td><td align="center">${r.full}</td><td></td><td align="center">${r.total}</td><td align="center">${r.grade}</td><td align="center">${r.gpa.toFixed(2)}</td></tr></tbody></table>
+   <div style="display:flex;justify-content:space-between;margin-top:12px;flex-wrap:wrap;gap:8px"><div>Result: <b style="color:${r.fail?'#dc2626':'#059669'}">${r.status==='Pass'?'Pass':r.status==='Fail'?'Fail':'—'}</b></div><div>GPA: <b>${r.gpa.toFixed(2)}</b></div>${att.pct!=null?`<div>Attendance: <b>${att.pct}%</b></div>`:''}</div>
+   <div style="margin-top:36px;display:flex;justify-content:space-between;font-size:11px"><div style="border-top:1px solid #111;padding-top:3px;min-width:110px;text-align:center">Class teacher</div><div style="border-top:1px solid #111;padding-top:3px;min-width:110px;text-align:center">Guardian signature</div><div style="border-top:1px solid #111;padding-top:3px;min-width:110px;text-align:center">Director</div></div>
+   <div style="margin-top:10px;font-size:10px;color:#666;text-align:center">A+ (80–100) 5.00 · A (70–79) 4.00 · A- (60–69) 3.50 · B (50–59) 3.00 · C (40–49) 2.00 · D (33–39) 1.00 · F (&lt;33) 0.00</div></div>`;
+}
+function resultMsg(ex,s){
+  const r=examResult(ex,s),me=examRanking(ex).find(x=>x.s.id===s.id);
+  const g=s.guardian||'অভিভাবক';
+  return r.status==='Fail'
+   ?`Assalamu Alaikum ${g}, ${s.name}-এর ${ex.name} ফলাফল: অকৃতকার্য (মোট ${r.total}/${r.full})। অনুগ্রহ করে যোগাযোগ করুন। — ${S.settings.name}`
+   :`Assalamu Alaikum ${g}, ${s.name}-এর ${ex.name} ফলাফল: GPA ${r.gpa.toFixed(2)} (${r.grade}), মোট ${r.total}/${r.full}${me&&me.pos?', মেধাক্রম '+me.pos:''}। — ${S.settings.name}`;
+}
+function marksheetModal(eid,sid){
+  const ex=examOf(eid),s=student(sid);
+  showModal(`<div class="modal-header"><h5 class="modal-title">📄 Marksheet</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+  <div class="modal-body bg-light">${marksheetHTML(ex,s)}</div>
+  <div class="modal-footer flex-wrap">${s.phone?msgBtns(s.phone,resultMsg(ex,s),''):''}<button class="btn btn-primary" onclick="printHTML(marksheetHTML(examOf('${eid}'),student('${sid}')))"><i class="bi bi-printer"></i> Print</button><button class="btn btn-danger" onclick="pdfHTML(marksheetHTML(examOf('${eid}'),student('${sid}')),'Marksheet-'+slug(student('${sid}').name))"><i class="bi bi-file-earmark-pdf"></i> PDF</button></div>`,'lg');
+}
+function printAllMarksheets(id,mode){
+  const ex=examOf(id),l=examRanking(ex).filter(x=>x.r.entered>0);
+  if(!l.length){toast('No marks entered yet','warning');return;}
+  outDoc(l.map(x=>`<div style="page-break-after:always;padding:10px">${marksheetHTML(ex,x.s)}</div>`).join(''),'Marksheets-'+slug(ex.name),mode);
+}
+function printMerit(id,mode){
+  const ex=examOf(id),rk=examRanking(ex).filter(x=>x.r.entered>0);
+  outDoc(`<div style="padding:20px;font-family:inherit;color:#111">${logoImg(50)}<div style="text-align:center">${brandName(20)}</div>
+  <div style="text-align:center;margin-bottom:12px"><b>MERIT LIST</b> — ${esc(ex.name)} · ${esc((batchOf(ex.batchId)||{}).name||'')} · ${esc(ex.date||'')}</div>
+  <table style="width:100%;border-collapse:collapse;font-size:13px" border="1" cellpadding="6"><tr style="background:#eef2ff"><th>Pos</th><th align="left">Student</th><th>Roll</th><th>Total</th><th>GPA</th><th>Grade</th><th>Result</th></tr>
+  ${rk.map(x=>`<tr><td align="center">${x.pos}</td><td>${esc(x.s.name)}</td><td align="center">${esc(x.s.roll||'')}</td><td align="center">${x.r.total}/${x.r.full}</td><td align="center">${x.r.gpa.toFixed(2)}</td><td align="center">${x.r.grade}</td><td align="center">${x.r.status==='Pass'?'Pass':'Fail'}</td></tr>`).join('')}</table></div>`,'Merit-'+slug(ex.name),mode);
+}
+function exportResultsCSV(id){
+  const ex=examOf(id),rk=examRanking(ex);
+  dl('results-'+ex.name.replace(/\W+/g,'_')+'.csv',csvOf([['Position','Name','Roll',...ex.subjects.map(s=>s.name),'Total','Full','GPA','Grade','Result'],
+   ...rk.map(x=>[x.pos||'',x.s.name,x.s.roll,...x.r.rows.map(c=>c.v===null?'':c.v),x.r.total,x.r.full,x.r.entered?x.r.gpa.toFixed(2):'',x.r.entered?x.r.grade:'',x.r.status])]),'text/csv');
+}
+function notifyResults(id){
+  const ex=examOf(id),rk=examRanking(ex).filter(x=>x.r.entered>0);
+  showModal(`<div class="modal-header"><h5 class="modal-title">📲 Notify guardians</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+  <div class="modal-body">${rk.map(x=>`<div class="d-flex justify-content-between align-items-center border-bottom py-2"><div><b>${esc(x.s.name)}</b><div class="small text-muted">${esc(x.s.phone||'no phone')}</div></div>${msgBtns(x.s.phone,resultMsg(ex,x.s))}</div>`).join('')||empty('📝','No marks entered yet')}</div>
+  <div class="modal-footer"><button class="btn btn-light" data-bs-dismiss="modal">Close</button></div>`);
+}
+function examHistoryHTML(s){
+  const rows=S.exams.filter(ex=>(S.marks[ex.id]||{})[s.id]).sort((a,b)=>(b.date||'').localeCompare(a.date||'')).map(ex=>{
+    const r=examResult(ex,s),me=examRanking(ex).find(x=>x.s.id===s.id);
+    return `<tr><td>${esc(ex.name)}</td><td>${r.total}/${r.full}</td><td>${r.gpa.toFixed(2)}</td><td>${r.grade}</td><td>${me&&me.pos?'#'+me.pos:'—'}</td></tr>`;});
+  return rows.length?`<h6 class="mt-3">Exam results</h6><div class="table-responsive"><table class="table table-sm"><thead><tr><th>Exam</th><th>Total</th><th>GPA</th><th>Grade</th><th>Position</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>`:'';
+}
+
+/* ---------- ID Cards & Admission Forms ---------- */
+const idValid=()=>S.settings.idValid||String(new Date().getFullYear());
+function pickPhoto(inp){
+  const f=inp.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{const img=new Image();img.onload=()=>{
+    const W=150,H=190,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+    const sc=Math.max(W/img.width,H/img.height),w=img.width*sc,h=img.height*sc;x.drawImage(img,(W-w)/2,(H-h)/2,w,h);
+    window._photo=c.toDataURL('image/jpeg',0.8);
+    document.getElementById('f_photoPrev').innerHTML=`<img src="${window._photo}" style="width:60px;height:76px;object-fit:cover;border-radius:6px">`;};
+    img.src=r.result;};
+  r.readAsDataURL(f);inp.value='';
+}
+function idFront(s){
+  const b=batchOf(s.batchId)||{};
+  const ph=s.photo?`<img src="${s.photo}" style="width:74px;height:92px;object-fit:cover;border-radius:6px;border:2px solid #c7d2fe">`
+   :`<div style="width:74px;height:92px;border-radius:6px;background:#e0e7ff;color:#4338ca;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:700;border:2px solid #c7d2fe;flex-shrink:0">${esc((s.name||'?').trim().charAt(0).toUpperCase())}</div>`;
+  return `<div class="idc"><div class="idc-h"><img src="${logoSrc()}" alt="" width="30" height="30" style="width:30px;height:30px;border-radius:8px;background:#fff;flex-shrink:0;object-fit:contain"><div><b>${esc(S.settings.name)}</b><small>STUDENT ID CARD</small></div></div>
+   <div class="idc-b">${ph}<table><tr><td colspan="2" style="font-size:13px;font-weight:700;color:#312e81">${esc(s.name)}</td></tr>
+   <tr><td>Roll</td><td><b>${esc(s.roll||'—')}</b></td></tr><tr><td>Batch</td><td>${esc(b.name||'—')}</td></tr>
+   <tr><td>Guardian</td><td>${esc(s.guardian||'—')}</td></tr><tr><td>Phone</td><td>${esc(s.phone||'—')}</td></tr>${s.blood?`<tr><td>Blood</td><td>${esc(s.blood)}</td></tr>`:''}</table></div>
+   <div class="idc-f"><span>Joined: ${esc(s.joinDate||'')}</span><span>Valid until: ${esc(idValid())}</span></div></div>`;
+}
+function idBack(){
+  return `<div class="idc"><div class="idc-h" style="justify-content:center"><img src="${logoSrc()}" alt="" width="30" height="30" style="width:30px;height:30px;border-radius:8px;background:#fff;object-fit:contain"><b>${esc(S.settings.name)}</b></div><div class="idc-back">
+   <div><b>Address:</b> ${esc(S.settings.address||'—')}</div><div><b>Contact:</b> ${esc(S.settings.phone||'—')}</div>
+   <div style="margin-top:8px">This card is the property of the coaching. If found, please return it to the address above.</div>
+   <div style="position:absolute;bottom:28px;right:14px;text-align:center;font-size:9px"><div style="border-top:1px solid #111;padding-top:2px;min-width:100px">Director signature</div></div></div>
+   <div class="idc-f"><span>Keep this card safe</span><span>${esc(S.settings.phone||'')}</span></div></div>`;
+}
+function showId(id){
+  const s=student(id);
+  showModal(`<div class="modal-header"><h5 class="modal-title">🪪 ID card <small class="text-muted">${esc(s.name)}</small></h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+  <div class="modal-body bg-light d-flex flex-column align-items-center gap-3">${idFront(s)}${idBack()}</div>
+  <div class="modal-footer"><button class="btn btn-primary" onclick="printHTML(idPairHTML(student('${id}')),'ID-card')"><i class="bi bi-printer"></i> Print</button><button class="btn btn-danger" onclick="pdfHTML(idPairHTML(student('${id}')),'ID-'+slug(student('${id}').name))"><i class="bi bi-file-earmark-pdf"></i> PDF</button></div>`);
+}
+function docList(){
+  const q=(window._dq||'').toLowerCase();
+  return activeStudents().filter(s=>(!window._db||s.batchId===window._db)&&(s.name+' '+(s.roll||'')).toLowerCase().includes(q)).sort((a,b)=>(a.name||'').localeCompare(b.name||''));
+}
+function rDocs(){
+  C().innerHTML=`<div class="card border-0 shadow-sm"><div class="card-body">
+   <div class="row g-2 mb-3 align-items-end">
+    <div class="col-md-3"><select class="form-select" onchange="window._db=this.value;docTable()"><option value="">All batches</option>${S.batches.map(b=>`<option value="${b.id}" ${window._db===b.id?'selected':''}>${esc(b.name)}</option>`).join('')}</select></div>
+    <div class="col-md-3"><input class="form-control" placeholder="Search…" value="${esc(window._dq||'')}" oninput="window._dq=this.value;docTable()"></div>
+    <div class="col-md-2"><input class="form-control" title="ID valid until" value="${esc(idValid())}" onchange="S.settings.idValid=this.value.trim();save()"></div>
+    <div class="col-md-4 d-flex flex-wrap gap-2 justify-content-md-end"><button class="btn btn-primary" onclick="printAllIds()"><i class="bi bi-printer"></i> Print ID cards (listed)</button><button class="btn btn-outline-danger" onclick="printAllIds('pdf')"><i class="bi bi-file-earmark-pdf"></i> PDF</button><button class="btn btn-outline-secondary" onclick="printHTML(admissionFormHTML(null))"><i class="bi bi-file-earmark"></i> Blank admission form</button><button class="btn btn-outline-danger" onclick="pdfHTML(admissionFormHTML(null),'Admission-form')"><i class="bi bi-file-earmark-pdf"></i> PDF</button></div>
+   </div><div class="small text-muted mb-2">Tip: add photos and details from Students → Edit.</div><div id="tbl"></div></div></div>`;
+  docTable();
+}
+function docTable(){
+  const l=docList();
+  document.getElementById('tbl').innerHTML=l.length?`<div class="table-responsive"><table class="table table-hover align-middle mb-0"><thead><tr><th></th><th>Student</th><th>Roll</th><th>Batch</th><th class="text-end">Actions</th></tr></thead><tbody>
+  ${l.map(s=>`<tr><td style="width:50px">${s.photo?`<img src="${s.photo}" style="width:36px;height:46px;object-fit:cover;border-radius:6px">`:`<div class="ico bg-primary-subtle text-primary" style="width:36px;height:36px;font-size:16px;font-weight:700">${esc((s.name||'?').trim().charAt(0).toUpperCase())}</div>`}</td>
+   <td><b>${esc(s.name)}</b></td><td>${esc(s.roll||'—')}</td><td>${esc((batchOf(s.batchId)||{}).name||'—')}</td>
+   <td class="text-end text-nowrap"><button class="btn btn-sm btn-outline-primary" onclick="showId('${s.id}')"><i class="bi bi-person-vcard"></i> ID card</button> <button class="btn btn-sm btn-outline-secondary" onclick="showAdmission('${s.id}')"><i class="bi bi-file-earmark-person"></i> Admission form</button></td></tr>`).join('')}
+  </tbody></table></div>`:empty('🪪','No students found.');
+}
+function printAllIds(mode){
+  const l=docList();if(!l.length){toast('No students found','warning');return;}
+  outDoc(`<div style="padding:8px">${l.map(s=>`<div class="pb-avoid" style="display:flex;gap:12px;margin-bottom:12px;break-inside:avoid;page-break-inside:avoid">${idFront(s)}${idBack()}</div>`).join('')}</div>`,'ID-cards',mode);
+}
+function admissionFormHTML(s){
+  s=s||{};const b=batchOf(s.batchId)||{};
+  const L=(label,val,span)=>`<td style="width:18%;font-weight:600;padding:8px 4px 3px;white-space:nowrap">${label}</td><td ${span?`colspan="${span}"`:''} style="border-bottom:1px dotted #333;padding:8px 4px 3px">${val!==undefined&&val!==null&&val!==''?esc(val):'&nbsp;'}</td>`;
+  const bar=t=>`<div style="background:#312e81;color:#fff;padding:3px 8px;margin:14px 0 2px;font-weight:700;font-size:12px;letter-spacing:.5px">${t}</div>`;
+  const photo=s.photo?`<img src="${s.photo}" style="width:104px;height:130px;object-fit:cover">`:'<span style="font-size:11px;color:#666;padding:6px;text-align:center">Paste photo here</span>';
+  return `<div style="font-family:inherit;color:#111;padding:26px 34px;font-size:13px;max-width:780px;margin:auto;background:#fff">
+   <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start">
+    <div style="flex:1;text-align:center">${logoImg(64)}${brandName(26)}
+     <div style="font-size:12px;color:#555">${esc(S.settings.address||'')}${S.settings.address&&S.settings.phone?' · ':''}${esc(S.settings.phone||'')}</div>
+     <div style="display:inline-block;margin-top:10px;border:2px solid #312e81;padding:3px 18px;font-weight:700;letter-spacing:1px">ADMISSION FORM</div></div>
+    <div style="width:108px;height:134px;border:1px solid #333;display:flex;align-items:center;justify-content:center;flex-shrink:0">${photo}</div></div>
+   ${bar('STUDENT INFORMATION')}
+   <table style="width:100%;border-collapse:collapse"><tr>${L('Student name',s.name,3)}</tr>
+    <tr>${L('Date of birth',s.dob)}${L('Gender',s.gender)}</tr>
+    <tr>${L('Blood group',s.blood)}${L('Previous school','')}</tr></table>
+   ${bar('GUARDIAN INFORMATION')}
+   <table style="width:100%;border-collapse:collapse"><tr>${L("Father's name",'')}${L("Mother's name",'')}</tr>
+    <tr>${L('Guardian name',s.guardian)}${L('Mobile no.',s.phone)}</tr>
+    <tr>${L('Present address',s.address,3)}</tr></table>
+   ${bar('ADMISSION DETAILS')}
+   <table style="width:100%;border-collapse:collapse"><tr>${L('Batch / Class',b.name)}${L('Joining date',s.joinDate)}</tr>
+    <tr>${L('Monthly fee',s.monthlyFee?money(s.monthlyFee):'')}${L('Admission fee',s.admissionFee?money(s.admissionFee):'')}</tr>
+    <tr>${L('Discount',s.discount?money(s.discount):'')}${L('Roll no.',s.roll)}</tr></table>
+   <div style="margin-top:16px;font-size:12px">I hereby declare that the information given above is true. I agree to follow the rules of the coaching and to pay the monthly fee regularly.</div>
+   <div style="margin-top:44px;display:flex;justify-content:space-between;font-size:11px"><div style="border-top:1px solid #111;padding-top:3px;min-width:140px;text-align:center">Student signature</div><div style="border-top:1px solid #111;padding-top:3px;min-width:140px;text-align:center">Guardian signature</div><div style="border-top:1px solid #111;padding-top:3px;min-width:140px;text-align:center">Director signature</div></div>
+   <div style="margin-top:22px;border:1px dashed #666;padding:6px 10px;font-size:11px"><b>FOR OFFICE USE ONLY</b>
+    <table style="width:100%;border-collapse:collapse"><tr>${L('Receipt no.','')}${L('Admitted by','')}</tr><tr>${L('Date:','')}</tr></table></div></div>`;
+}
+function showAdmission(id){
+  const s=student(id);
+  showModal(`<div class="modal-header"><h5 class="modal-title">📝 Admission form <small class="text-muted">${esc(s.name)}</small></h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+  <div class="modal-body bg-light">${admissionFormHTML(s)}</div>
+  <div class="modal-footer"><button class="btn btn-primary" onclick="printHTML(admissionFormHTML(student('${id}')))"><i class="bi bi-printer"></i> Print</button><button class="btn btn-danger" onclick="pdfHTML(admissionFormHTML(student('${id}')),'Admission-'+slug(student('${id}').name))"><i class="bi bi-file-earmark-pdf"></i> PDF</button></div>`,'xl');
+}
+
+/* ---------- WhatsApp / SMS buttons with logos ---------- */
+const WA='<span class="lg lg-wa"><i class="bi bi-whatsapp"></i></span>',SMS='<span class="lg lg-sms"><i class="bi bi-chat-dots-fill"></i></span>';
+const msgBtns=(phone,text,cls,label,oc)=>{
+  if(!phone)return '<span class="badge text-bg-secondary">No phone</span>';
+  cls=cls===undefined?'btn-sm':cls;label=label!==false;
+  const o=oc?` onclick="${oc}"`:'',o2=` onclick="${oc?oc+';':''}sendSms(this);return false"`;
+  return `<a class="btn ${cls} btn-outline-success" target="_blank" href="${waLink(phone,text)}" title="WhatsApp"${o}>${WA}${label?' WhatsApp':''}</a> <a class="btn ${cls} btn-outline-primary" href="#" data-p="${esc(phone)}" data-t="${encodeURIComponent(text)}" title="SMS"${o2}>${SMS}${label?' SMS':''}</a>`;
+};
+/* SMS: phones open the SMS app; computers (no SMS app) get a copy-message window */
+const isIOS=()=>/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const isMobile=()=>/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||isIOS();
+const smsUrl=(phone,text)=>'sms:+'+normPhone(phone)+(isIOS()?'&':'?')+'body='+encodeURIComponent(text);
+function openSms(url){location.href=url;}
+function sendSms(el){
+  const phone=el.dataset.p,text=decodeURIComponent(el.dataset.t);
+  if(!isMobile()){smsModal(phone,text);return;}
+  let left=false;const vis=()=>{if(document.hidden)left=true;};
+  document.addEventListener('visibilitychange',vis);openSms(smsUrl(phone,text));
+  setTimeout(()=>{document.removeEventListener('visibilitychange',vis);if(!left)smsModal(phone,text);},1500);
+}
+function copyText(t){
+  const done=()=>toast('Copied','success');
+  const fb=()=>{const ta=document.createElement('textarea');ta.value=t;ta.style.cssText='position:fixed;left:0;top:0;opacity:0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){toast('Select the text and copy it manually','warning');}ta.remove();};
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(done).catch(fb);else fb();
+}
+function smsModal(phone,text){
+  const num_='+'+normPhone(phone);
+  document.getElementById('smsBody').innerHTML=`<div class="modal-header"><h5 class="modal-title">${SMS} Send SMS</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+  <div class="modal-body"><div class="mb-2"><b>To:</b> <span class="fs-5">${esc(num_)}</span></div>
+  <textarea id="smsText" class="form-control" rows="6" readonly>${esc(text)}</textarea>
+  <div class="form-text">This device cannot open an SMS app directly. Copy the message and send it from your phone — or use WhatsApp.</div></div>
+  <div class="modal-footer flex-wrap"><button class="btn btn-outline-secondary" onclick="copyText('${num_}')">Copy number</button>
+  <button class="btn btn-primary" onclick="copyText(document.getElementById('smsText').value)">Copy message</button>
+  <a class="btn btn-outline-primary" href="${smsUrl(phone,text)}">Open SMS app</a>
+  <a class="btn btn-outline-success" target="_blank" href="${waLink(phone,text)}">${WA} WhatsApp</a></div>`;
+  bootstrap.Modal.getOrCreateInstance(document.getElementById('smsModal')).show();
+}
+const slug=x=>String(x||'file').replace(/[^\p{L}\p{M}\p{N}]+/gu,'_').replace(/^_|_$/g,'')||'file';
+const idPairHTML=s=>`<div style="display:flex;gap:12px;padding:10px;flex-wrap:wrap">${idFront(s)}${idBack()}</div>`;
+
+/* ---------- Expense voucher ---------- */
+const vchNo=e=>'V-'+String(e.no||0).padStart(4,'0');
+const expOf=id=>S.expenses.find(e=>e.id===id);
+function ensureVch(){let ch=false;S.expenses.forEach(e=>{if(!e.no){e.no=S.counters.vch++;ch=true;}});if(ch)save();}
+function numWords(n){
+  n=Math.floor(num(n));if(!n)return 'Zero';
+  const a=['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'];
+  const b=['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
+  const two=x=>x<20?a[x]:b[Math.floor(x/10)]+(x%10?' '+a[x%10]:'');
+  const three=x=>(x>=100?a[Math.floor(x/100)]+' Hundred'+(x%100?' ':''):'')+(x%100?two(x%100):'');
+  const cr=Math.floor(n/1e7);n%=1e7;const lk=Math.floor(n/1e5);n%=1e5;const th=Math.floor(n/1e3);n%=1e3;
+  const parts=[];if(cr)parts.push(three(cr)+' Crore');if(lk)parts.push(two(lk)+' Lakh');if(th)parts.push(two(th)+' Thousand');if(n)parts.push(three(n));
+  return parts.join(' ');
+}
+function voucherHTML(e){
+  ensureVch();
+  const lab='style="font-weight:600;padding:7px 4px 3px;white-space:nowrap;width:18%"',val='style="border-bottom:1px dotted #333;padding:7px 4px 3px"';
+  const sig=t=>`<div style="border-top:1px solid #111;padding-top:3px;min-width:130px;text-align:center">${t}</div>`;
+  return `<div class="pb-avoid" style="font-family:inherit;color:#111;max-width:720px;margin:0 auto 18px;border:2px solid #312e81;padding:18px 24px;background:#fff;font-size:13px;page-break-inside:avoid;break-inside:avoid">
+   <div style="text-align:center;border-bottom:2px solid #312e81;padding-bottom:8px;margin-bottom:10px">
+    ${logoImg(54)}${brandName(22)}
+    <div style="font-size:11px;color:#555">${esc(S.settings.address||'')}${S.settings.address&&S.settings.phone?' · ':''}${esc(S.settings.phone||'')}</div>
+    <div style="display:inline-block;margin-top:6px;border:2px solid #312e81;padding:2px 16px;font-weight:700;letter-spacing:1px">PAYMENT VOUCHER</div></div>
+   <table style="width:100%;border-collapse:collapse">
+    <tr><td ${lab}>Voucher no.</td><td ${val} style="width:32%;border-bottom:1px dotted #333;padding:7px 4px 3px"><b>${vchNo(e)}</b></td><td ${lab}>Date</td><td ${val}>${esc(e.date||'')}</td></tr>
+    <tr><td ${lab}>Paid to</td><td ${val} colspan="3">${e.payee?esc(e.payee):'&nbsp;'}</td></tr>
+    <tr><td ${lab}>Purpose</td><td ${val} colspan="3">${esc(e.title)}</td></tr>
+    <tr><td ${lab}>Category</td><td ${val}>${esc(e.category||'')}</td><td ${lab}>Payment method</td><td ${val}>${esc(e.method||'Cash')}</td></tr>
+    ${e.note?`<tr><td ${lab}>Note</td><td ${val} colspan="3">${esc(e.note)}</td></tr>`:''}
+   </table>
+   <div style="margin-top:14px;display:flex;justify-content:space-between;align-items:center;gap:12px">
+    <div style="flex:1;border:1px dashed #666;padding:7px 10px"><span style="font-weight:600">Amount in words:</span> Taka ${numWords(e.amount)} Only</div>
+    <div style="border:2px solid #312e81;padding:6px 14px;font-size:18px;font-weight:700;white-space:nowrap">${money(e.amount)}</div></div>
+   <div style="margin-top:40px;display:flex;justify-content:space-between;font-size:11px">${sig('Prepared by')}${sig('Received by (payee)')}${sig('Approved by Director')}</div></div>`;
+}
+function showVoucher(id){
+  ensureVch();const e=expOf(id);if(!e)return;
+  showModal(`<div class="modal-header"><h5 class="modal-title">🧾 Voucher <small class="text-muted">${vchNo(e)}</small></h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+  <div class="modal-body bg-light">${voucherHTML(e)}</div>
+  <div class="modal-footer"><button class="btn btn-primary" onclick="printHTML(voucherHTML(expOf('${id}')),'${vchNo(e)}')"><i class="bi bi-printer"></i> Print</button><button class="btn btn-danger" onclick="pdfHTML(voucherHTML(expOf('${id}')),'${vchNo(e)}')"><i class="bi bi-file-earmark-pdf"></i> PDF</button></div>`,'lg');
+}
+function printVouchers(m,mode){
+  ensureVch();
+  const l=S.expenses.filter(e=>(e.date||'').slice(0,7)===m).sort((a,b)=>a.no-b.no);
+  if(!l.length){toast('No expenses in this month','warning');return;}
+  outDoc('<div style="padding:6px">'+l.map(voucherHTML).join('')+'</div>','Vouchers-'+m,mode);
+}
+
+function applyTheme(){document.documentElement.setAttribute('data-bs-theme',S.settings.dark?'dark':'light');}
+function toggleDark(){S.settings.dark=!S.settings.dark;save();applyTheme();render();}
+/* PIN comparison ignores spaces and accepts Bangla digits (১২৩৪ = 1234) */
+const normPin=v=>String(v==null?'':v).trim().replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d)).replace(/[０-９]/g,d=>String.fromCharCode(d.charCodeAt(0)-65248));
+function unlockNow(){sessionStorage.setItem('tch_ok','1');document.getElementById('lock').style.display='none';}
+/* "Forgot PIN?" works inside the page (no pop-up dialogs, which some browsers block) */
+function forgotPin(){
+  const box=document.getElementById('forgotBox'),show=box.style.display==='none';
+  box.style.display=show?'block':'none';if(!show)return;
+  const ph=String(S.settings.phone||'').replace(/\D/g,'');
+  document.getElementById('forgotHint').textContent=ph
+    ?'Type the coaching phone number saved in Settings — or the word RESET. Your data will NOT be deleted.'
+    :'Type the word RESET to remove the PIN. Your data will NOT be deleted.';
+  document.getElementById('lockErr').textContent='';document.getElementById('forgotInp').focus();
+}
+function doForgot(){
+  const v=document.getElementById('forgotInp').value.trim(),ph=String(S.settings.phone||'').replace(/\D/g,'').replace(/^88/,'');
+  const ok=v.toUpperCase()==='RESET'||(ph&&v.replace(/\D/g,'').replace(/^88/,'')===ph);
+  if(!ok){document.getElementById('lockErr').textContent='Not matched';return;}
+  S.settings.pin='';save();unlockNow();toast('PIN removed — set a new one in Settings','success');
+}
+function tryUnlock(){
+  if(normPin(document.getElementById('lockPin').value)===normPin(S.settings.pin)){sessionStorage.setItem('tch_ok','1');document.getElementById('lock').style.display='none';}
+  else{document.getElementById('lockErr').textContent='Wrong PIN';document.getElementById('lockPin').value='';}
+}
+document.getElementById('todayStr').textContent=new Date().toLocaleDateString(LANG==='bn'?'bn-BD':'en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+modalInst=new bootstrap.Modal(document.getElementById('appModal'));
+document.getElementById('appModal').addEventListener('hidden.bs.modal',()=>{mHiding=false;if(mPending){mPending=false;modalInst.show();}});
+applyTheme();
+if(S.settings.pin&&sessionStorage.getItem('tch_ok')!=='1'){document.getElementById('lockName').textContent=S.settings.name;document.getElementById('lock').style.display='flex';}
+buildNav();render();
+</script>
+</body>
+</html>
