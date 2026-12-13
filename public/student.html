@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#4338ca">
+<title>Student Portal — Tasrif Coaching Home</title>
+<link rel="icon" href="/assets/logo.png">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--brand:#4f46e5;--brand2:#312e81}
+  body{font-family:'Hind Siliguri','Segoe UI',system-ui,sans-serif;background:var(--bs-tertiary-bg);padding-bottom:84px}
+  .top{background:linear-gradient(120deg,var(--brand2),var(--brand));color:#fff;padding:14px 0 70px}
+  .top .lg{width:40px;height:40px;border-radius:11px;background:#fff}
+  .hero{margin-top:-58px}
+  .avatar{width:68px;height:84px;border-radius:12px;object-fit:cover;background:#e0e7ff;color:#4338ca;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:700;flex-shrink:0;overflow:hidden}
+  .tile{border:0;border-radius:16px;box-shadow:0 2px 10px rgba(15,23,42,.07)}
+  .tile .ic{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.2rem}
+  .bnav{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--bs-body-bg);border-top:1px solid var(--bs-border-color);display:flex;padding-bottom:env(safe-area-inset-bottom)}
+  .bnav a{flex:1;text-align:center;padding:8px 2px 6px;font-size:11px;color:var(--bs-secondary-color);text-decoration:none;cursor:pointer;position:relative}
+  .bnav a i{display:block;font-size:20px;line-height:1.2}
+  .bnav a.on{color:var(--brand);font-weight:600}
+  .bnav .dot{position:absolute;top:4px;left:calc(50% + 8px);min-width:16px;height:16px;border-radius:8px;background:#ef4444;color:#fff;font-size:10px;line-height:16px;padding:0 4px}
+  @media(min-width:768px){body{padding-bottom:24px}.bnav{position:static;border:0;background:transparent;gap:6px;margin:0 0 16px;padding:0}.bnav a{flex:0 0 auto;padding:8px 16px;border-radius:999px;background:var(--bs-body-bg);font-size:14px;box-shadow:0 1px 4px rgba(0,0,0,.06)}.bnav a i{display:inline;font-size:16px;margin-right:6px}.bnav a.on{background:var(--brand);color:#fff}.bnav .dot{position:static;display:inline-block;margin-left:6px}}
+  .gbadge{font-size:1.4rem;font-weight:700}
+  .tbl td,.tbl th{padding:.45rem .5rem}
+  #printArea{display:none}
+  @media print{body.printing>*:not(#printArea){display:none!important}body.printing #printArea{display:block!important;background:#fff;color:#111}body{padding:0!important}}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="container" style="max-width:860px">
+    <div class="d-flex align-items-center justify-content-between">
+      <div class="d-flex align-items-center gap-2"><img class="lg" src="/assets/logo.png" alt=""><div><div class="fw-bold lh-sm" id="cName">Tasrif Coaching Home</div><div class="small" style="opacity:.8" data-i="portal">Student Portal</div></div></div>
+      <div class="d-flex gap-1"><button class="btn btn-sm btn-light" id="langBtn">বাংলা</button><button class="btn btn-sm btn-light" onclick="TCH.logout()" title="Sign out"><i class="bi bi-box-arrow-right"></i></button></div>
+    </div>
+  </div>
+</div>
+<div class="container hero" style="max-width:860px">
+  <div id="app"><div class="text-center py-5"><div class="spinner-border text-primary"></div></div></div>
+</div>
+<div class="container" style="max-width:860px"><nav class="bnav" id="nav" style="display:none"></nav></div>
+<div class="modal fade" id="m" tabindex="-1"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content" id="mc"></div></div></div>
+<div class="toast-container position-fixed top-0 start-50 translate-middle-x p-3" id="toasts" style="z-index:6000"></div>
+<div id="printArea"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/assets/common.js"></script>
+<script>
+const $=id=>document.getElementById(id),esc=TCH.esc;
+let lang=TCH.ui().lang==='bn'?'bn':'en';
+const D={
+ home:['Home','হোম'],results:['Results','ফলাফল'],pay:['Payments','পেমেন্ট'],exams:['Exams','পরীক্ষা'],hw:['Homework','হোমওয়ার্ক'],me:['Profile','প্রোফাইল'],
+ portal:['Student Portal','শিক্ষার্থী পোর্টাল'],hello:['Hello','স্বাগতম'],roll:['Roll','রোল'],batch:['Batch','ব্যাচ'],
+ due:['Total due','মোট বকেয়া'],clear:['All clear','কোনো বকেয়া নেই'],advance:['Advance paid','অগ্রিম জমা'],att:['Attendance (this month)','উপস্থিতি (এই মাস)'],
+ nextExam:['Next exam','পরবর্তী পরীক্ষা'],noExam:['None scheduled','কোনো পরীক্ষা নেই'],hwPending:['Homework to submit','জমা দেওয়ার হোমওয়ার্ক'],
+ latest:['Latest result','সর্বশেষ ফলাফল'],noResult:['No published results yet. Results appear here after your teacher publishes them.','এখনো কোনো ফলাফল প্রকাশিত হয়নি। শিক্ষক প্রকাশ করলে এখানে দেখা যাবে।'],
+ gpa:['GPA','জিপিএ'],grade:['Grade','গ্রেড'],total:['Total','মোট'],pos:['Position','মেধাক্রম'],of:['of','মধ্যে'],pass:['Pass','পাস'],fail:['Fail','ফেল'],
+ subject:['Subject','বিষয়'],marks:['Marks','নম্বর'],full:['Full','পূর্ণমান'],print:['Print','প্রিন্ট'],
+ billed:['Total billed','মোট বিল'],paid:['Total paid','মোট পরিশোধ'],stmt:['Monthly statement','মাসিক হিসাব'],month:['Month','মাস'],bill:['Bill','বিল'],status:['Status','অবস্থা'],
+ paidS:['Paid','পরিশোধিত'],partial:['Partial','আংশিক'],unpaid:['Unpaid','বাকি'],rec:['Payment history','পেমেন্টের ইতিহাস'],receipt:['Receipt','রশিদ'],date:['Date','তারিখ'],method:['Method','মাধ্যম'],amount:['Amount','পরিমাণ'],
+ fee:['Fee structure','ফি এর বিবরণ'],mfee:['Monthly fee','মাসিক ফি'],disc:['Discount','ডিসকাউন্ট'],net:['Net monthly fee','নিট মাসিক ফি'],adm:['Admission fee','ভর্তি ফি'],
+ noPay:['No payments recorded yet.','এখনো কোনো পেমেন্ট নেই।'],sched:['Exam schedule','পরীক্ষার রুটিন'],upcoming:['Upcoming','আসন্ন'],today:['Today','আজ'],done:['Completed','সম্পন্ন'],
+ time:['Time','সময়'],room:['Room','কক্ষ'],syl:['Syllabus','সিলেবাস'],noSched:['No exams scheduled for your batch.','আপনার ব্যাচের কোনো পরীক্ষা নেই।'],
+ hwTitle:['Homework','হোমওয়ার্ক'],dueBy:['Submit by','জমার শেষ তারিখ'],pending:['To do','করণীয়'],submitted:['Submitted','জমা হয়েছে'],reviewed:['Reviewed','দেখা হয়েছে'],late:['Late','দেরিতে'],overdue:['Overdue','সময় শেষ'],
+ noHw:['No homework right now. 🎉','এখন কোনো হোমওয়ার্ক নেই। 🎉'],instr:['Instructions','নির্দেশনা'],files:['Files from teacher','শিক্ষকের ফাইল'],yourWork:['Your submission','আপনার জমা'],
+ note:['Write your answer / note (optional)','আপনার উত্তর / নোট (ঐচ্ছিক)'],attach:['Attach photo or PDF (max 3 files, 3 MB each)','ছবি বা PDF যুক্ত করুন (সর্বোচ্চ ৩টি, প্রতিটি ৩ MB)'],
+ submit:['Submit homework','হোমওয়ার্ক জমা দিন'],resubmit:['Update submission','জমা আপডেট করুন'],fb:['Teacher feedback','শিক্ষকের মন্তব্য'],score:['Score','স্কোর'],locked:['Reviewed by teacher — locked.','শিক্ষক দেখে ফেলেছেন — আর পরিবর্তন করা যাবে না।'],
+ close:['Close','বন্ধ'],save:['Save','সংরক্ষণ'],pw:['Change password','পাসওয়ার্ড পরিবর্তন'],cur:['Current password','বর্তমান পাসওয়ার্ড'],nw:['New password (min 8)','নতুন পাসওয়ার্ড (কমপক্ষে ৮)'],nw2:['Repeat new password','নতুন পাসওয়ার্ড আবার'],
+ uid:['User ID','ইউজার আইডি'],guardian:['Guardian','অভিভাবক'],phone:['Phone','ফোন'],joined:['Joined','ভর্তির তারিখ'],signout:['Sign out','সাইন আউট'],
+ priv:['Only you can see this page. Please sign out on shared devices.','এই পেজ শুধু আপনি দেখতে পারেন। শেয়ার করা ডিভাইসে সাইন আউট করে নিন।'],
+ days:['Recent attendance','সাম্প্রতিক উপস্থিতি'],P:['Present','উপস্থিত'],A:['Absent','অনুপস্থিত'],L:['Late','দেরি'],
+ uploading:['Uploading…','আপলোড হচ্ছে…'],okSub:['Homework submitted ✓','হোমওয়ার্ক জমা হয়েছে ✓'],okPw:['Password changed ✓','পাসওয়ার্ড পরিবর্তিত ✓']
+};
+const t=k=>(D[k]||[k,k])[lang==='bn'?1:0];
+const BD='০১২৩৪৫৬৭৮৯';const nf=n=>{const s=String(n);return lang==='bn'?s.replace(/[0-9]/g,d=>BD[d]):s;};
+const money=n=>'৳ '+nf((Number(n)||0).toLocaleString('en-IN'));
+const fdate=d=>{if(!d)return '—';const x=new Date(d+(d.length===10?'T00:00:00':''));return isNaN(x)?d:x.toLocaleDateString(lang==='bn'?'bn-BD':'en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'});};
+const fmonth=m=>{const [y,mm]=m.split('-');return new Date(y,mm-1,1).toLocaleString(lang==='bn'?'bn-BD':'en-GB',{month:'long',year:'numeric'});};
+function toast(m,c){const id='t'+Date.now();$('toasts').insertAdjacentHTML('beforeend',`<div id="${id}" class="toast align-items-center text-bg-${c||'dark'} border-0"><div class="d-flex"><div class="toast-body">${esc(m)}</div></div></div>`);const e=$(id);new bootstrap.Toast(e,{delay:2800}).show();e.addEventListener('hidden.bs.toast',()=>e.remove());}
+let P=null,tab='home',photo='';
+const modal=()=>bootstrap.Modal.getOrCreateInstance($('m'));
+function showModal(h){$('mc').innerHTML=h;modal().show();}
+$('langBtn').onclick=()=>{lang=lang==='bn'?'en':'bn';TCH.setUi({lang});applyLang();render();};
+function applyLang(){$('langBtn').textContent=lang==='bn'?'EN':'বাংলা';document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));}
+
+async function boot(){
+  applyLang();
+  try{
+    const me=(await TCH.api('me')).user;
+    if(me.role!=='student'){location.replace('/app');return;}
+    if(me.mustChange){location.replace('/');return;}
+  }catch(e){if(e.status===401)return;$('app').innerHTML='<div class="alert alert-danger">'+esc(e.message)+'</div>';return;}
+  await load();TCH.idleLogout(30);
+  TCH.api('myPhoto').then(r=>{photo=r.photo||'';if(tab==='home'||tab==='me')render();}).catch(()=>{});
+  setInterval(()=>{if(!document.hidden&&!$('m').classList.contains('show'))load(true);},120000);
+}
+async function load(quiet){
+  try{P=await TCH.api('portal');$('cName').textContent=P.coaching.name;document.title=P.profile.name+' — '+P.coaching.name;$('nav').style.display='flex';render();}
+  catch(e){if(!quiet)$('app').innerHTML='<div class="alert alert-danger mt-3">'+esc(e.message)+'</div>';}
+}
+const pendingHw=()=>P.homework.filter(h=>!h.submission&&!(h.due&&h.due<P.today));
+function nav(){
+  const n=pendingHw().length;
+  const items=[['home','bi-house-door-fill'],['results','bi-trophy-fill'],['pay','bi-wallet2'],['exams','bi-calendar-event-fill'],['hw','bi-journal-bookmark-fill'],['me','bi-person-circle']];
+  $('nav').innerHTML=items.map(i=>`<a class="${tab===i[0]?'on':''}" onclick="go('${i[0]}')"><i class="bi ${i[1]}"></i>${t(i[0])}${i[0]==='hw'&&n?`<span class="dot">${nf(n)}</span>`:''}</a>`).join('');
+}
+function go(x){tab=x;render();window.scrollTo(0,0);}
+function render(){
+  if(!P)return;nav();applyLang();
+  $('app').innerHTML=({home:vHome,results:vResults,pay:vPay,exams:vExams,hw:vHw,me:vMe}[tab])();
+}
+const avatar=()=>photo?`<img class="avatar" src="${photo}" alt="">`:`<div class="avatar">${esc((P.profile.name||'?').trim().charAt(0).toUpperCase())}</div>`;
+const tile=(ic,cls,label,val,sub)=>`<div class="col-6"><div class="card tile h-100"><div class="card-body"><div class="ic bg-${cls}-subtle text-${cls}-emphasis mb-2"><i class="bi ${ic}"></i></div><div class="small text-muted">${label}</div><div class="fs-5 fw-bold">${val}</div>${sub?`<div class="small text-muted">${sub}</div>`:''}</div></div></div>`;
+function nextExam(){return P.schedule.filter(e=>e.date&&e.date>=P.today).sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||'')))[0];}
+
+function vHome(){
+  const p=P.profile,f=P.fees.statement,ne=nextExam(),a=P.attendance,r=P.results[0];
+  return `<div class="card tile mb-3"><div class="card-body d-flex gap-3 align-items-center">${avatar()}<div class="min-w-0"><div class="text-muted small">${t('hello')},</div><h4 class="fw-bold mb-1">${esc(p.name)}</h4>
+    <div class="small text-muted">${t('roll')}: <b>${esc(p.roll||'—')}</b>${p.batch?` · ${t('batch')}: <b>${esc(p.batch.name)}</b>`:''}</div></div></div></div>
+  <div class="row g-3 mb-3">
+   ${tile('bi-cash-coin',f.due>0?'danger':'success',t('due'),f.due>0?money(f.due):t('clear'),f.advance>0?t('advance')+' '+money(f.advance):'')}
+   ${tile('bi-calendar-check','primary',t('att'),a.percent==null?'—':nf(a.percent)+'%',a.total?nf(a.present)+' / '+nf(a.total):'')}
+   ${tile('bi-calendar-event','warning',t('nextExam'),ne?esc(ne.name):t('noExam'),ne?fdate(ne.date)+(ne.time?' · '+esc(ne.time):''):'')}
+   ${tile('bi-journal-bookmark','info',t('hwPending'),nf(pendingHw().length),'')}
+  </div>
+  <div class="card tile mb-3"><div class="card-body"><h6 class="fw-bold mb-3"><i class="bi bi-trophy-fill text-warning"></i> ${t('latest')}</h6>
+   ${r?resultCard(r,true):`<div class="text-muted small">${t('noResult')}</div>`}</div></div>
+  <div class="text-center text-muted small mt-4"><i class="bi bi-shield-lock"></i> ${t('priv')}</div>`;
+}
+function resultCard(r,compact){
+  const x=r.result,bad=x.status==='Fail';
+  return `<div class="d-flex justify-content-between align-items-start flex-wrap gap-2"><div><div class="fw-bold">${esc(r.exam.name)}</div><div class="small text-muted">${fdate(r.exam.date)}</div></div>
+   <span class="badge ${bad?'text-bg-danger':'text-bg-success'} fs-6">${t(bad?'fail':'pass')}</span></div>
+   <div class="row text-center g-2 my-2"><div class="col-3"><div class="gbadge text-primary">${nf(x.entered?x.gpa.toFixed(2):'—')}</div><div class="small text-muted">${t('gpa')}</div></div>
+   <div class="col-3"><div class="gbadge">${esc(x.grade)}</div><div class="small text-muted">${t('grade')}</div></div>
+   <div class="col-3"><div class="gbadge">${nf(x.total)}<small class="fs-6 text-muted">/${nf(x.full)}</small></div><div class="small text-muted">${t('total')}</div></div>
+   <div class="col-3"><div class="gbadge">${r.position?'#'+nf(r.position):'—'}</div><div class="small text-muted">${t('pos')}${r.of?' ('+nf(r.of)+')':''}</div></div></div>
+   ${compact?'':`<div class="table-responsive"><table class="table tbl table-sm mb-2"><thead><tr><th>${t('subject')}</th><th class="text-end">${t('marks')}</th><th class="text-end">${t('full')}</th><th class="text-end">${t('grade')}</th></tr></thead><tbody>
+   ${x.rows.map(s=>`<tr><td>${esc(s.name)}</td><td class="text-end ${s.v!==null&&s.grade==='F'?'text-danger fw-bold':''}">${s.v===null?'—':nf(s.v)}</td><td class="text-end text-muted">${nf(s.full)}</td><td class="text-end">${s.v===null?'':esc(s.grade)}</td></tr>`).join('')}</tbody></table></div>
+   <button class="btn btn-sm btn-outline-primary" onclick="printResult('${r.exam.id}')"><i class="bi bi-printer"></i> ${t('print')}</button>`}`;
+}
+function vResults(){return P.results.length?P.results.map(r=>`<div class="card tile mb-3"><div class="card-body">${resultCard(r)}</div></div>`).join(''):`<div class="card tile"><div class="card-body text-center text-muted py-5"><div class="display-5">📝</div>${t('noResult')}</div></div>`;}
+
+function vPay(){
+  const f=P.fees.statement,p=P.profile,net=Math.max(0,p.monthlyFee-p.discount);
+  const rows=f.rows.slice().reverse();
+  return `<div class="row g-3 mb-3">
+   ${tile('bi-receipt','primary',t('billed'),money(f.billed))}${tile('bi-check2-circle','success',t('paid'),money(f.paid))}
+   <div class="col-12"><div class="card tile ${f.due>0?'border border-danger':''}"><div class="card-body d-flex justify-content-between align-items-center"><div><div class="small text-muted">${t('due')}</div><div class="fs-3 fw-bold ${f.due>0?'text-danger':'text-success'}">${f.due>0?money(f.due):t('clear')}</div></div>${f.advance>0?`<span class="badge text-bg-info">${t('advance')}: ${money(f.advance)}</span>`:''}</div></div></div></div>
+  <div class="card tile mb-3"><div class="card-body"><h6 class="fw-bold">${t('fee')}</h6><table class="table tbl table-sm mb-0"><tbody>
+   <tr><td>${t('mfee')}</td><td class="text-end">${money(p.monthlyFee)}</td></tr>
+   ${p.discount?`<tr><td>${t('disc')}</td><td class="text-end text-success">− ${money(p.discount)}</td></tr>`:''}
+   <tr class="fw-bold"><td>${t('net')}</td><td class="text-end">${money(net)}</td></tr>
+   ${p.admissionFee?`<tr><td>${t('adm')}</td><td class="text-end">${money(p.admissionFee)}</td></tr>`:''}</tbody></table></div></div>
+  <div class="card tile mb-3"><div class="card-body"><h6 class="fw-bold">${t('stmt')}</h6><div class="table-responsive"><table class="table tbl table-sm align-middle mb-0"><thead><tr><th>${t('month')}</th><th class="text-end">${t('bill')}</th><th class="text-end">${t('paidS')}</th><th class="text-end">${t('status')}</th></tr></thead><tbody>
+   ${rows.map(r=>`<tr><td>${fmonth(r.month)}</td><td class="text-end">${money(r.bill)}</td><td class="text-end">${money(r.paid)}</td><td class="text-end">${r.paid>=r.bill?`<span class="badge text-bg-success">${t('paidS')}</span>`:r.paid>0?`<span class="badge text-bg-warning">${t('partial')}</span>`:`<span class="badge text-bg-danger">${t('unpaid')}</span>`}</td></tr>`).join('')}</tbody></table></div></div></div>
+  <div class="card tile"><div class="card-body"><h6 class="fw-bold">${t('rec')}</h6>
+   ${P.fees.receipts.length?P.fees.receipts.map(r=>`<div class="d-flex justify-content-between align-items-center border-bottom py-2"><div><b>${t('receipt')} #${nf(r.no||'—')}</b><div class="small text-muted">${fdate(r.date)}${r.method?' · '+esc(r.method):''}</div></div><div class="text-end"><b>${money(r.total)}</b><div><a href="#" class="small text-decoration-none" onclick="printReceipt('${r.no}');return false"><i class="bi bi-printer"></i> ${t('print')}</a></div></div></div>`).join(''):`<div class="text-muted small">${t('noPay')}</div>`}</div></div>`;
+}
+function vExams(){
+  const l=P.schedule.slice().sort((a,b)=>{const ua=a.date>=P.today,ub=b.date>=P.today;return ua!==ub?(ua?-1:1):ua?(a.date||'').localeCompare(b.date||''):(b.date||'').localeCompare(a.date||'');});
+  if(!l.length)return `<div class="card tile"><div class="card-body text-center text-muted py-5"><div class="display-5">📅</div>${t('noSched')}</div></div>`;
+  return l.map(e=>{const up=e.date>P.today,td=e.date===P.today;return `<div class="card tile mb-3"><div class="card-body"><div class="d-flex justify-content-between gap-2"><h5 class="fw-bold mb-1">${esc(e.name)}</h5><span class="badge ${td?'text-bg-danger':up?'text-bg-primary':'text-bg-secondary'} align-self-start">${td?t('today'):up?t('upcoming'):t('done')}</span></div>
+   <div class="mb-2"><i class="bi bi-calendar-event text-primary"></i> <b>${fdate(e.date)}</b>${e.time?` &nbsp;<i class="bi bi-clock text-primary"></i> ${esc(e.time)}`:''}${e.room?` &nbsp;<i class="bi bi-geo-alt text-primary"></i> ${t('room')} ${esc(e.room)}`:''}</div>
+   ${e.subjects.length?`<div class="mb-2">${e.subjects.map(s=>`<span class="badge text-bg-light border me-1">${esc(s.name)} · ${nf(s.full)}</span>`).join('')}</div>`:''}
+   ${e.syllabus?`<div class="small"><b>${t('syl')}:</b> <span style="white-space:pre-wrap">${esc(e.syllabus)}</span></div>`:''}</div></div>`;}).join('');
+}
+const hwState=h=>{const s=h.submission;if(s&&s.reviewedAt)return ['success',t('reviewed')];if(s)return ['primary',t('submitted')];if(h.due&&h.due<P.today)return ['danger',t('overdue')];return ['warning',t('pending')];};
+function vHw(){
+  if(!P.homework.length)return `<div class="card tile"><div class="card-body text-center text-muted py-5"><div class="display-5">📚</div>${t('noHw')}</div></div>`;
+  return P.homework.map(h=>{const st=hwState(h);return `<div class="card tile mb-3" role="button" onclick="openHw('${h.id}')"><div class="card-body"><div class="d-flex justify-content-between gap-2"><h6 class="fw-bold mb-1">${esc(h.title)}</h6><span class="badge text-bg-${st[0]} align-self-start">${st[1]}</span></div>
+   <div class="small text-muted">${h.subject?esc(h.subject)+' · ':''}${t('dueBy')}: <b>${fdate(h.due)}</b></div>${h.submission&&h.submission.score!==''&&h.submission.reviewedAt?`<div class="small mt-1"><span class="badge text-bg-success">${t('score')}: ${nf(h.submission.score)}</span></div>`:''}</div></div>`;}).join('');
+}
+const fl=f=>`<a class="btn btn-sm btn-outline-secondary me-1 mb-1" target="_blank" rel="noopener" href="/api?download=${encodeURIComponent(f.id)}"><i class="bi ${/pdf/.test(f.mime||'')?'bi-file-earmark-pdf':'bi-image'}"></i> ${esc(f.name)}</a>`;
+let picked=[];
+function openHw(id){
+  const h=P.homework.find(x=>x.id===id);if(!h)return;const s=h.submission,locked=s&&s.reviewedAt;picked=[];
+  showModal(`<div class="modal-header"><h5 class="modal-title">${esc(h.title)}</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body">
+   <div class="small text-muted mb-2">${h.subject?esc(h.subject)+' · ':''}${t('dueBy')}: <b>${fdate(h.due)}</b></div>
+   ${h.desc?`<div class="mb-3"><div class="fw-semibold small">${t('instr')}</div><div style="white-space:pre-wrap">${esc(h.desc)}</div></div>`:''}
+   ${h.files.length?`<div class="mb-3"><div class="fw-semibold small">${t('files')}</div>${h.files.map(fl).join('')}</div>`:''}
+   <hr><div class="fw-semibold mb-2">${t('yourWork')}</div>
+   ${s?`<div class="alert alert-light border small">${s.late?`<span class="badge text-bg-warning me-1">${t('late')}</span>`:''}${esc((s.submittedAt||'').replace('T',' ').slice(0,16))}${s.note?`<div class="mt-1" style="white-space:pre-wrap">${esc(s.note)}</div>`:''}<div class="mt-1">${s.files.map(fl).join('')}</div></div>`:''}
+   ${locked?`<div class="alert alert-success small"><b>${t('fb')}:</b> ${esc(s.feedback||'—')}${s.score!==''?`<br><b>${t('score')}:</b> ${nf(s.score)}`:''}<div class="mt-1 text-muted">${t('locked')}</div></div>`:`
+   <textarea id="hwNote" class="form-control mb-2" rows="3" placeholder="${t('note')}">${esc(s?s.note:'')}</textarea>
+   <label class="form-label small">${t('attach')}</label><input type="file" class="form-control mb-1" accept="image/*,application/pdf" multiple onchange="pickFiles(this)"><div id="hwPicked" class="small text-muted mb-2"></div>
+   <div class="text-danger small mb-2" id="hwErr"></div>
+   <button class="btn btn-primary w-100" id="hwBtn" onclick="submitHw('${h.id}')"><i class="bi bi-cloud-arrow-up"></i> ${t(s?'resubmit':'submit')}</button>
+   ${s&&s.files.length?`<div class="form-text">${lang==='bn'?'নতুন ফাইল দিলে আগের ফাইল বদলে যাবে।':'Adding new files replaces the previous files.'}</div>`:''}`}
+  </div>`);
+}
+async function pickFiles(inp){
+  const er=$('hwErr');er.textContent='';
+  for(const f of [...inp.files]){if(picked.length>=3){er.textContent=lang==='bn'?'সর্বোচ্চ ৩টি ফাইল':'Maximum 3 files';break;}try{picked.push(await TCH.prepFile(f));}catch(e){er.textContent=f.name+': '+e.message;}}
+  inp.value='';$('hwPicked').textContent=picked.map(f=>'📎 '+f.name).join('   ');
+}
+async function submitHw(id){
+  const er=$('hwErr'),b=$('hwBtn');er.textContent='';b.disabled=true;const old=b.innerHTML;b.innerHTML='<span class="spinner-border spinner-border-sm"></span> '+t('uploading');
+  try{
+    const h=P.homework.find(x=>x.id===id);let ids=null;
+    if(picked.length){ids=[];for(const f of picked){const r=await TCH.api('uploadFile',{kind:'sub',name:f.name,d:f.d});ids.push(r.file.id);}}
+    else if(h.submission)ids=h.submission.files.map(f=>f.id);else ids=[];
+    await TCH.api('submitHomework',{hwId:id,note:$('hwNote').value,fileIds:ids});
+    modal().hide();toast(t('okSub'),'success');await load(true);
+  }catch(e){er.textContent=e.message;b.disabled=false;b.innerHTML=old;}
+}
+function vMe(){
+  const p=P.profile;
+  return `<div class="card tile mb-3"><div class="card-body"><div class="d-flex gap-3 align-items-center mb-3">${avatar()}<div><h5 class="fw-bold mb-0">${esc(p.name)}</h5><div class="text-muted small">${esc(P.coaching.name)}</div></div></div>
+   <table class="table tbl table-sm mb-0"><tbody>
+   <tr><td class="text-muted">${t('uid')}</td><td>${esc(p.username)}</td></tr><tr><td class="text-muted">${t('roll')}</td><td>${esc(p.roll||'—')}</td></tr>
+   <tr><td class="text-muted">${t('batch')}</td><td>${esc(p.batch?p.batch.name:'—')}${p.batch&&p.batch.time?' · '+esc(p.batch.time):''}${p.batch&&p.batch.days?' · '+esc(p.batch.days):''}</td></tr>
+   <tr><td class="text-muted">${t('guardian')}</td><td>${esc(p.guardian||'—')}</td></tr><tr><td class="text-muted">${t('phone')}</td><td>${esc(p.phone||'—')}</td></tr><tr><td class="text-muted">${t('joined')}</td><td>${fdate(p.joinDate)}</td></tr></tbody></table></div></div>
+  ${P.attendance.days.length?`<div class="card tile mb-3"><div class="card-body"><h6 class="fw-bold">${t('days')}</h6>${P.attendance.days.map(d=>`<span class="badge text-bg-${d.v==='A'?'danger':d.v==='L'?'warning':'success'}-subtle text-${d.v==='A'?'danger':d.v==='L'?'warning':'success'}-emphasis me-1 mb-1">${esc(d.date.slice(5))} · ${t(d.v)}</span>`).join('')}</div></div>`:''}
+  <div class="card tile mb-3"><div class="card-body"><h6 class="fw-bold">${t('pw')}</h6>
+   <input type="password" id="p0" class="form-control mb-2" placeholder="${t('cur')}" autocomplete="current-password"><input type="password" id="p1" class="form-control mb-2" placeholder="${t('nw')}" autocomplete="new-password"><input type="password" id="p2" class="form-control mb-2" placeholder="${t('nw2')}" autocomplete="new-password">
+   <div class="text-danger small mb-2" id="pErr"></div><button class="btn btn-primary" onclick="chPw()">${t('save')}</button></div></div>
+  <button class="btn btn-outline-danger w-100" onclick="TCH.logout()"><i class="bi bi-box-arrow-right"></i> ${t('signout')}</button>`;
+}
+async function chPw(){
+  const er=$('pErr');er.textContent='';if($('p1').value!==$('p2').value){er.textContent=lang==='bn'?'পাসওয়ার্ড মেলেনি':'Passwords do not match';return;}
+  try{await TCH.api('changePassword',{old:$('p0').value,new:$('p1').value});toast(t('okPw'),'success');['p0','p1','p2'].forEach(i=>$(i).value='');}catch(e){er.textContent=e.message;}
+}
+/* ---- printing (in-page, works on phones and desktops) ---- */
+function doPrint(html){const a=$('printArea');a.innerHTML=html;document.body.classList.add('printing');const done=()=>{a.innerHTML='';document.body.classList.remove('printing');window.removeEventListener('afterprint',done);};window.addEventListener('afterprint',done);setTimeout(()=>{try{window.print();}catch(e){done();}},150);}
+const head=()=>`<div style="text-align:center;margin-bottom:8px"><img src="/assets/logo.png" width="48" height="48" alt=""><div style="font-weight:700;font-size:18px">${esc(P.coaching.name)}</div><div style="font-size:11px;color:#555">${esc(P.coaching.address||'')} ${esc(P.coaching.phone||'')}</div></div>`;
+function printResult(id){
+  const r=P.results.find(x=>x.exam.id===id);if(!r)return;const x=r.result,p=P.profile;
+  doPrint(`<div style="font-family:Arial,sans-serif;max-width:640px;margin:0 auto;padding:16px;border:1px solid #333">${head()}<h3 style="text-align:center;margin:6px 0">MARKSHEET — ${esc(r.exam.name)}</h3>
+  <table style="width:100%;font-size:13px;margin-bottom:8px"><tr><td>Name: <b>${esc(p.name)}</b></td><td>Roll: <b>${esc(p.roll)}</b></td></tr><tr><td>Batch: ${esc(p.batch?p.batch.name:'')}</td><td>Date: ${esc(r.exam.date||'')}</td></tr></table>
+  <table style="width:100%;border-collapse:collapse;font-size:13px" border="1" cellpadding="5"><tr style="background:#eee"><th align="left">Subject</th><th>Full</th><th>Marks</th><th>Grade</th></tr>${x.rows.map(s=>`<tr><td>${esc(s.name)}</td><td align="center">${s.full}</td><td align="center">${s.v===null?'—':s.v}</td><td align="center">${s.v===null?'':esc(s.grade)}</td></tr>`).join('')}</table>
+  <p style="font-size:14px">Total: <b>${x.total}/${x.full}</b> &nbsp; GPA: <b>${x.gpa.toFixed(2)}</b> &nbsp; Grade: <b>${esc(x.grade)}</b> &nbsp; Result: <b>${x.status}</b>${r.position?` &nbsp; Position: <b>${r.position}/${r.of}</b>`:''}</p></div>`);
+}
+function printReceipt(no){
+  const r=P.fees.receipts.find(x=>String(x.no)===String(no));if(!r)return;
+  doPrint(`<div style="font-family:Arial,sans-serif;max-width:380px;margin:0 auto;padding:16px;border:1px dashed #666">${head()}<div style="text-align:center;font-weight:700;margin-bottom:8px">MONEY RECEIPT</div>
+  <table style="width:100%;font-size:13px"><tr><td>Receipt No.</td><td align="right"><b>#${esc(r.no)}</b></td></tr><tr><td>Date</td><td align="right">${esc(r.date||'')}</td></tr><tr><td>Student</td><td align="right"><b>${esc(P.profile.name)}</b></td></tr><tr><td>Roll</td><td align="right">${esc(P.profile.roll)}</td></tr>
+  ${r.items.map(i=>`<tr><td>Fee — ${esc(i.month)}</td><td align="right">৳ ${i.amount}</td></tr>`).join('')}<tr><td>Method</td><td align="right">${esc(r.method||'')}</td></tr></table>
+  <div style="border-top:2px solid #111;margin-top:8px;padding-top:6px;display:flex;justify-content:space-between;font-weight:700"><span>Total</span><span>৳ ${r.total}</span></div></div>`);
+}
+boot();
+</script>
+</body>
+</html>
